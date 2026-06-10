@@ -1,0 +1,8 @@
+sk@skhome01:~/patroni-cluster$ virsh list --all | grep -E "pg-node|etcd-node|haproxy"
+ 28   pg-node2       running
+ 29   haproxy        running
+ 31   etcd-node2     running
+ 32   etcd-node1     running
+ 33   etcd-node3     running
+ 34   pg-node3       running
+ 35   pg-node1       running

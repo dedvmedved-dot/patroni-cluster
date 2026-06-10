@@ -1,0 +1,158 @@
+<svg width="733pt" height="671pt" viewBox="0.00 0.00 733.00 671.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 667)">
+<title>TechStack</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-667 729,-667 729,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="362.5" y="-641" font-family="Arial" font-size="20.00">Технологический стек Patroni Cluster</text>
+<g id="clust1" class="cluster">
+<title>cluster_iaac</title>
+<polygon fill="#e0e0e0" stroke="black" points="67,-509.4 67,-623 439,-623 439,-509.4 67,-509.4"/>
+<text xml:space="preserve" text-anchor="middle" x="253" y="-607.3" font-family="Arial" font-size="13.00">Infrastructure as Code</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_etcd_tech</title>
+<polygon fill="#fff3e0" stroke="black" points="167,-8 167,-134.8 305,-134.8 305,-8 167,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-119.1" font-family="Arial" font-size="13.00">Сервис-дискавери</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_patroni_tech</title>
+<polygon fill="#e6f4ea" stroke="black" points="391,-14.6 391,-317.2 547,-317.2 547,-14.6 391,-14.6"/>
+<text xml:space="preserve" text-anchor="middle" x="469" y="-301.5" font-family="Arial" font-size="13.00">Управление кластером</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_haproxy_tech</title>
+<polygon fill="#fce8e6" stroke="black" points="446,-372.8 446,-486.4 584,-486.4 584,-372.8 446,-372.8"/>
+<text xml:space="preserve" text-anchor="middle" x="515" y="-470.7" font-family="Arial" font-size="13.00">Балансировка</text>
+</g>
+<!-- tf -->
+<g id="node1" class="node">
+<title>tf</title>
+<polygon fill="#bdbdbd" stroke="black" points="202.63,-591.4 75.37,-591.4 75.37,-517.4 202.63,-517.4 202.63,-591.4"/>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-577.5" font-family="Arial" font-size="11.00">Terraform 1.12</text>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-564.3" font-family="Arial" font-size="11.00">Провайдер libvirt 0.7.1</text>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-551.1" font-family="Arial" font-size="11.00">7 виртуальных машин</text>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-537.9" font-family="Arial" font-size="11.00">KVM/QEMU</text>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-524.7" font-family="Arial" font-size="11.00">Образ Ubuntu 22.04</text>
+</g>
+<!-- etcd -->
+<g id="node3" class="node">
+<title>etcd</title>
+<polygon fill="#ffe0b2" stroke="black" points="296.57,-103.2 175.43,-103.2 175.43,-16 296.57,-16 296.57,-103.2"/>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-89.3" font-family="Arial" font-size="11.00">etcd 3.3</text>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-76.1" font-family="Arial" font-size="11.00">Распределённое</text>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-62.9" font-family="Arial" font-size="11.00">key-value хранилище</text>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-49.7" font-family="Arial" font-size="11.00">Raft-консенсус</text>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-36.5" font-family="Arial" font-size="11.00">API v2 и v3</text>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-23.3" font-family="Arial" font-size="11.00">Порты: 2379, 2380</text>
+</g>
+<!-- tf&#45;&gt;etcd -->
+<g id="edge1" class="edge">
+<title>tf-&gt;etcd</title>
+<path fill="none" stroke="black" stroke-dasharray="1,5" d="M182.23,-517.21C182.23,-517.21 182.23,-115.04 182.23,-115.04"/>
+<polygon fill="black" stroke="black" points="185.73,-115.04 182.23,-105.04 178.73,-115.04 185.73,-115.04"/>
+<text xml:space="preserve" text-anchor="middle" x="33.25" y="-337.8" font-family="Times,serif" font-size="14.00">создаёт ВМ</text>
+</g>
+<!-- patroni -->
+<g id="node4" class="node">
+<title>patroni</title>
+<polygon fill="#a5d6a7" stroke="black" points="539.05,-285.6 398.95,-285.6 398.95,-198.4 539.05,-198.4 539.05,-285.6"/>
+<text xml:space="preserve" text-anchor="middle" x="469" y="-271.7" font-family="Arial" font-size="11.00">Patroni 4.1.3</text>
+<text xml:space="preserve" text-anchor="middle" x="469" y="-258.5" font-family="Arial" font-size="11.00">Управление PostgreSQL</text>
+<text xml:space="preserve" text-anchor="middle" x="469" y="-245.3" font-family="Arial" font-size="11.00">Авто-фейловер</text>
+<text xml:space="preserve" text-anchor="middle" x="469" y="-232.1" font-family="Arial" font-size="11.00">REST API :8008</text>
+<text xml:space="preserve" text-anchor="middle" x="469" y="-218.9" font-family="Arial" font-size="11.00">etcd3 integration</text>
+<text xml:space="preserve" text-anchor="middle" x="469" y="-205.7" font-family="Arial" font-size="11.00">python-etcd</text>
+</g>
+<!-- tf&#45;&gt;patroni -->
+<g id="edge2" class="edge">
+<title>tf-&gt;patroni</title>
+<path fill="none" stroke="black" stroke-dasharray="1,5" d="M189.03,-517.03C189.03,-434.11 189.03,-242 189.03,-242 189.03,-242 387.2,-242 387.2,-242"/>
+<polygon fill="black" stroke="black" points="387.2,-245.5 397.2,-242 387.2,-238.5 387.2,-245.5"/>
+</g>
+<!-- haproxy -->
+<g id="node6" class="node">
+<title>haproxy</title>
+<polygon fill="#ffcdd2" stroke="black" points="575.56,-454.8 454.44,-454.8 454.44,-380.8 575.56,-380.8 575.56,-454.8"/>
+<text xml:space="preserve" text-anchor="middle" x="515" y="-440.9" font-family="Arial" font-size="11.00">HAProxy</text>
+<text xml:space="preserve" text-anchor="middle" x="515" y="-427.7" font-family="Arial" font-size="11.00">TCP-балансировщик</text>
+<text xml:space="preserve" text-anchor="middle" x="515" y="-414.5" font-family="Arial" font-size="11.00">Health check: HTTP</text>
+<text xml:space="preserve" text-anchor="middle" x="515" y="-401.3" font-family="Arial" font-size="11.00">Порт 5000 → 5432</text>
+<text xml:space="preserve" text-anchor="middle" x="515" y="-388.1" font-family="Arial" font-size="11.00">Только на Leader</text>
+</g>
+<!-- tf&#45;&gt;haproxy -->
+<g id="edge3" class="edge">
+<title>tf-&gt;haproxy</title>
+<path fill="none" stroke="black" stroke-dasharray="1,5" d="M195.83,-517.09C195.83,-472.83 195.83,-405 195.83,-405 195.83,-405 442.7,-405 442.7,-405"/>
+<polygon fill="black" stroke="black" points="442.7,-408.5 452.7,-405 442.7,-401.5 442.7,-408.5"/>
+</g>
+<!-- ansible -->
+<g id="node2" class="node">
+<title>ansible</title>
+<polygon fill="#bdbdbd" stroke="black" points="431.04,-584.8 260.96,-584.8 260.96,-524 431.04,-524 431.04,-584.8"/>
+<text xml:space="preserve" text-anchor="middle" x="346" y="-570.9" font-family="Arial" font-size="11.00">Ansible</text>
+<text xml:space="preserve" text-anchor="middle" x="346" y="-557.7" font-family="Arial" font-size="11.00">3 роли: etcd, postgres, haproxy</text>
+<text xml:space="preserve" text-anchor="middle" x="346" y="-544.5" font-family="Arial" font-size="11.00">Шаблоны Jinja2</text>
+<text xml:space="preserve" text-anchor="middle" x="346" y="-531.3" font-family="Arial" font-size="11.00">Handlers перезапуска</text>
+</g>
+<!-- ansible&#45;&gt;etcd -->
+<g id="edge4" class="edge">
+<title>ansible-&gt;etcd</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M278.77,-523.82C278.77,-523.82 278.77,-115.2 278.77,-115.2"/>
+<polygon fill="black" stroke="black" points="282.27,-115.2 278.77,-105.2 275.27,-115.2 282.27,-115.2"/>
+<text xml:space="preserve" text-anchor="middle" x="281.5" y="-337.8" font-family="Times,serif" font-size="14.00">устанавливает</text>
+</g>
+<!-- ansible&#45;&gt;patroni -->
+<g id="edge5" class="edge">
+<title>ansible-&gt;patroni</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M409.65,-523.59C409.65,-523.59 409.65,-297.51 409.65,-297.51"/>
+<polygon fill="black" stroke="black" points="413.15,-297.51 409.65,-287.51 406.15,-297.51 413.15,-297.51"/>
+</g>
+<!-- ansible&#45;&gt;haproxy -->
+<g id="edge6" class="edge">
+<title>ansible-&gt;haproxy</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M420.34,-523.65C420.34,-486.81 420.34,-430 420.34,-430 420.34,-430 442.47,-430 442.47,-430"/>
+<polygon fill="black" stroke="black" points="442.47,-433.5 452.47,-430 442.47,-426.5 442.47,-433.5"/>
+</g>
+<!-- patroni&#45;&gt;etcd -->
+<g id="edge8" class="edge">
+<title>patroni-&gt;etcd</title>
+<path fill="none" stroke="#fb8c00" stroke-width="2" d="M407.07,-184.92C407.07,-184.92 407.07,-60 407.07,-60 407.07,-60 309.82,-60 309.82,-60"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="403.57,-184.92 407.07,-194.92 410.57,-184.92 403.57,-184.92"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="309.82,-56.5 299.82,-60 309.82,-63.5 309.82,-56.5"/>
+<text xml:space="preserve" text-anchor="middle" x="371" y="-163.8" font-family="Times,serif" font-size="14.00">читает/пишет</text>
+<text xml:space="preserve" text-anchor="middle" x="371" y="-147" font-family="Times,serif" font-size="14.00">конфигурацию</text>
+</g>
+<!-- pg -->
+<g id="node5" class="node">
+<title>pg</title>
+<polygon fill="#a5d6a7" stroke="black" points="538.8,-96.6 415.2,-96.6 415.2,-22.6 538.8,-22.6 538.8,-96.6"/>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-82.7" font-family="Arial" font-size="11.00">PostgreSQL 14</text>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-69.5" font-family="Arial" font-size="11.00">Реляционная СУБД</text>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-56.3" font-family="Arial" font-size="11.00">Streaming Replication</text>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-43.1" font-family="Arial" font-size="11.00">WAL-логи</text>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-29.9" font-family="Arial" font-size="11.00">Port 5432</text>
+</g>
+<!-- patroni&#45;&gt;pg -->
+<g id="edge7" class="edge">
+<title>patroni-&gt;pg</title>
+<path fill="none" stroke="black" stroke-width="2" d="M477,-198.31C477,-198.31 477,-110.1 477,-110.1"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="480.5,-110.1 477,-100.1 473.5,-110.1 480.5,-110.1"/>
+<text xml:space="preserve" text-anchor="middle" x="507.5" y="-155.4" font-family="Times,serif" font-size="14.00">управляет</text>
+</g>
+<!-- haproxy&#45;&gt;patroni -->
+<g id="edge9" class="edge">
+<title>haproxy-&gt;patroni</title>
+<path fill="none" stroke="#ea4335" d="M496.74,-380.52C496.74,-380.52 496.74,-297.58 496.74,-297.58"/>
+<polygon fill="#ea4335" stroke="#ea4335" points="500.24,-297.58 496.74,-287.58 493.24,-297.58 500.24,-297.58"/>
+<text xml:space="preserve" text-anchor="middle" x="527.96" y="-346.2" font-family="Times,serif" font-size="14.00">health check</text>
+<text xml:space="preserve" text-anchor="middle" x="527.96" y="-329.4" font-family="Times,serif" font-size="14.00">GET /master</text>
+</g>
+<!-- haproxy&#45;&gt;pg -->
+<g id="edge10" class="edge">
+<title>haproxy-&gt;pg</title>
+<path fill="none" stroke="#ea4335" d="M557.31,-380.52C557.31,-288.88 557.31,-60 557.31,-60 557.31,-60 550.6,-60 550.6,-60"/>
+<polygon fill="#ea4335" stroke="#ea4335" points="550.6,-56.5 540.6,-60 550.6,-63.5 550.6,-56.5"/>
+<text xml:space="preserve" text-anchor="middle" x="690" y="-246.2" font-family="Times,serif" font-size="14.00">проксирует</text>
+<text xml:space="preserve" text-anchor="middle" x="690" y="-229.4" font-family="Times,serif" font-size="14.00">запросы</text>
+</g>
+</g>
+</svg>

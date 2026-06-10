@@ -1,0 +1,4 @@
+sk@skhome01:~/patroni-cluster$ ssh ubuntu@192.168.122.51 ETCDCTL_API=3 etcdctl member list
+1501cc8035447c28, started, etcd-node3, http://192.168.122.53:2380, http://192.168.122.53:2379
+39ea74d0c20ca369, started, etcd-node1, http://192.168.122.51:2380, http://192.168.122.51:2379
+837c6c7124519dd7, started, etcd-node2, http://192.168.122.52:2380, http://192.168.122.52:2379

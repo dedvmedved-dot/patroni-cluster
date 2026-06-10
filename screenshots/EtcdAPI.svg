@@ -1,0 +1,115 @@
+<svg width="386pt" height="592pt" viewBox="0.00 0.00 386.00 592.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 587.8)">
+<title>EtcdAPI</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-587.8 382,-587.8 382,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="189" y="-563.6" font-family="Arial" font-size="18.00">etcd v2 API vs v3 API: Почему это важно</text>
+<g id="clust1" class="cluster">
+<title>cluster_v2</title>
+<polygon fill="#ffebee" stroke="#ea4335" points="8,-267.6 8,-546.2 174,-546.2 174,-267.6 8,-267.6"/>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-530.5" font-family="Arial" font-size="13.00">etcd v2 API (устаревший)</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_v3</title>
+<polygon fill="#e6f4ea" stroke="#34a853" points="196,-267.6 196,-540.2 370,-540.2 370,-267.6 196,-267.6"/>
+<text xml:space="preserve" text-anchor="middle" x="283" y="-524.5" font-family="Arial" font-size="13.00">etcd v3 API (современный)</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_problem</title>
+<polygon fill="#fff3e0" stroke="black" points="55,-8 55,-259.6 289,-259.6 289,-8 55,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-243.9" font-family="Arial" font-size="13.00">ПРОБЛЕМА СОВМЕСТИМОСТИ</text>
+</g>
+<!-- v2_char -->
+<g id="node1" class="node">
+<title>v2_char</title>
+<polygon fill="#ef9a9a" stroke="black" points="157.9,-514.6 24.1,-514.6 24.1,-374.6 157.9,-374.6 157.9,-514.6"/>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-501.6" font-family="Arial" font-size="10.00">Характеристики:</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-489.6" font-family="Arial" font-size="10.00">- HTTP REST API</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-477.6" font-family="Arial" font-size="10.00">- Путь: /v2/keys/</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-465.6" font-family="Arial" font-size="10.00">- Иерархические ключи</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-453.6" font-family="Arial" font-size="10.00">  (как файловая система)</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-441.6" font-family="Arial" font-size="10.00">- TTL для ключей</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-429.6" font-family="Arial" font-size="10.00">- Compare-and-Swap</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-417.6" font-family="Arial" font-size="10.00">  (prevExist=False)</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-405.6" font-family="Arial" font-size="10.00">- Устарел в etcd 3.4+</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-393.6" font-family="Arial" font-size="10.00">- Отключён по умолчанию</text>
+<text xml:space="preserve" text-anchor="middle" x="91" y="-381.6" font-family="Arial" font-size="10.00">  в etcd 3.4+</text>
+</g>
+<!-- v2_client -->
+<g id="node2" class="node">
+<title>v2_client</title>
+<polygon fill="#ef9a9a" stroke="black" points="146.65,-331.6 45.35,-331.6 45.35,-275.6 146.65,-275.6 146.65,-331.6"/>
+<text xml:space="preserve" text-anchor="middle" x="96" y="-318.6" font-family="Arial" font-size="10.00">Клиенты v2:</text>
+<text xml:space="preserve" text-anchor="middle" x="96" y="-306.6" font-family="Arial" font-size="10.00">python-etcd (0.4.5)</text>
+<text xml:space="preserve" text-anchor="middle" x="96" y="-294.6" font-family="Arial" font-size="10.00">etcdctl (без API=3)</text>
+<text xml:space="preserve" text-anchor="middle" x="96" y="-282.6" font-family="Arial" font-size="10.00">curl /v2/keys/</text>
+</g>
+<!-- v2_char&#45;&gt;v2_client -->
+<g id="edge1" class="edge">
+<title>v2_char-&gt;v2_client</title>
+<path fill="none" stroke="black" d="M96,-374.1C96,-374.1 96,-343.31 96,-343.31"/>
+<polygon fill="black" stroke="black" points="99.5,-343.31 96,-333.31 92.5,-343.31 99.5,-343.31"/>
+</g>
+<!-- problem -->
+<g id="node5" class="node">
+<title>problem</title>
+<polygon fill="#ffe0b2" stroke="black" points="281.28,-228 62.72,-228 62.72,-16 281.28,-16 281.28,-228"/>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-215" font-family="Arial" font-size="10.00">etcd 3.3:</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-203" font-family="Arial" font-size="10.00">- v3 API: включён</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-191" font-family="Arial" font-size="10.00">- v2 API: включён (ETCD_ENABLE_V2=true)</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-179" font-family="Arial" font-size="10.00">- НО! v2 и v3 — РАЗНЫЕ ХРАНИЛИЩА</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-167" font-family="Arial" font-size="10.00">- Ключи, созданные через v3,</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-155" font-family="Arial" font-size="10.00">  НЕ видны через v2</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-131" font-family="Arial" font-size="10.00">Patroni с 'etcd:' (python-etcd):</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-119" font-family="Arial" font-size="10.00">- Использует v2 API</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-107" font-family="Arial" font-size="10.00">- Создаёт ключи в v2-хранилище</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-95" font-family="Arial" font-size="10.00">- НО не может создать lock</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-83" font-family="Arial" font-size="10.00">  (ошибка etcd 3.3)</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-59" font-family="Arial" font-size="10.00">Patroni с 'etcd3:' (встроенный):</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-47" font-family="Arial" font-size="10.00">- Использует v3 API</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-35" font-family="Arial" font-size="10.00">- Создаёт ключи в v3-хранилище</text>
+<text xml:space="preserve" text-anchor="middle" x="172" y="-23" font-family="Arial" font-size="10.00">- Lock работает идеально</text>
+</g>
+<!-- v2_client&#45;&gt;problem -->
+<g id="edge3" class="edge">
+<title>v2_client-&gt;problem</title>
+<path fill="none" stroke="black" d="M104.68,-275.23C104.68,-275.23 104.68,-239.68 104.68,-239.68"/>
+<polygon fill="black" stroke="black" points="108.18,-239.68 104.68,-229.68 101.18,-239.68 108.18,-239.68"/>
+</g>
+<!-- v3_char -->
+<g id="node3" class="node">
+<title>v3_char</title>
+<polygon fill="#a5d6a7" stroke="black" points="348.08,-508.6 215.92,-508.6 215.92,-380.6 348.08,-380.6 348.08,-508.6"/>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-495.6" font-family="Arial" font-size="10.00">Характеристики:</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-483.6" font-family="Arial" font-size="10.00">- gRPC API</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-471.6" font-family="Arial" font-size="10.00">- Плоские ключи</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-459.6" font-family="Arial" font-size="10.00">  (как key-value)</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-447.6" font-family="Arial" font-size="10.00">- Lease (аренда)</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-435.6" font-family="Arial" font-size="10.00">  вместо TTL</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-423.6" font-family="Arial" font-size="10.00">- Транзакции</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-411.6" font-family="Arial" font-size="10.00">  (атомарные if/then/else)</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-399.6" font-family="Arial" font-size="10.00">- Основной API с etcd 3.0</text>
+<text xml:space="preserve" text-anchor="middle" x="282" y="-387.6" font-family="Arial" font-size="10.00">- Всегда включён</text>
+</g>
+<!-- v3_client -->
+<g id="node4" class="node">
+<title>v3_client</title>
+<polygon fill="#a5d6a7" stroke="black" points="340.85,-331.6 213.15,-331.6 213.15,-275.6 340.85,-275.6 340.85,-331.6"/>
+<text xml:space="preserve" text-anchor="middle" x="277" y="-318.6" font-family="Arial" font-size="10.00">Клиенты v3:</text>
+<text xml:space="preserve" text-anchor="middle" x="277" y="-306.6" font-family="Arial" font-size="10.00">etcd3 (Python, Go, Java)</text>
+<text xml:space="preserve" text-anchor="middle" x="277" y="-294.6" font-family="Arial" font-size="10.00">ETCDCTL_API=3 etcdctl</text>
+<text xml:space="preserve" text-anchor="middle" x="277" y="-282.6" font-family="Arial" font-size="10.00">curl /v3/ (gRPC-gateway)</text>
+</g>
+<!-- v3_char&#45;&gt;v3_client -->
+<g id="edge2" class="edge">
+<title>v3_char-&gt;v3_client</title>
+<path fill="none" stroke="black" d="M278.39,-380.29C278.39,-380.29 278.39,-343.36 278.39,-343.36"/>
+<polygon fill="black" stroke="black" points="281.89,-343.36 278.39,-333.36 274.89,-343.36 281.89,-343.36"/>
+</g>
+<!-- v3_client&#45;&gt;problem -->
+<g id="edge4" class="edge">
+<title>v3_client-&gt;problem</title>
+<path fill="none" stroke="black" d="M247.22,-275.23C247.22,-275.23 247.22,-239.68 247.22,-239.68"/>
+<polygon fill="black" stroke="black" points="250.72,-239.68 247.22,-229.68 243.72,-239.68 250.72,-239.68"/>
+</g>
+</g>
+</svg>

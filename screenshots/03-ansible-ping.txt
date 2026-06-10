@@ -1,0 +1,29 @@
+sk@skhome01:~/patroni-cluster/ansible$ ansible all -i inventory.ini -m ping
+pg-node2 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+etcd-node3 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+pg-node1 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+etcd-node2 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+etcd-node1 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+pg-node3 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+haproxy | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}

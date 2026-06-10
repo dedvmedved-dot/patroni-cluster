@@ -1,0 +1,16 @@
+[Unit]
+Description=Patroni PostgreSQL Cluster Manager
+After=network.target
+
+[Service]
+Type=simple
+User=postgres
+Group=postgres
+ExecStart=/usr/local/bin/patroni /etc/patroni/patroni.yml
+Restart=always
+KillMode=process
+TimeoutSec=30
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

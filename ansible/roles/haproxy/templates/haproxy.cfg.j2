@@ -1,0 +1,21 @@
+global
+    log /dev/log local0
+    maxconn 100
+
+defaults
+    log global
+    mode tcp
+    retries 2
+    timeout connect 5s
+    timeout client 30m
+    timeout server 30m
+
+frontend ft_postgres
+    bind *:5000
+    default_backend bk_postgres
+
+backend bk_postgres
+    option httpchk GET /master
+    server pg-node1 192.168.122.41:5432 check port 8008 inter 5s fall 3 rise 2
+    server pg-node2 192.168.122.42:5432 check port 8008 inter 5s fall 3 rise 2
+    server pg-node3 192.168.122.43:5432 check port 8008 inter 5s fall 3 rise 2

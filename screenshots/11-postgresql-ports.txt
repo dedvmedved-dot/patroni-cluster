@@ -1,0 +1,6 @@
+sk@skhome01:~/patroni-cluster$ for ip in 192.168.122.41 192.168.122.42 192.168.122.43; do
+>   echo "Node $ip: $(ssh ubuntu@$ip ss -tlnp | grep 5432 | wc -l) port(s)"
+> done
+Node 192.168.122.41: 0 port(s) listening
+Node 192.168.122.42: 1 port(s) listening
+Node 192.168.122.43: 1 port(s) listening

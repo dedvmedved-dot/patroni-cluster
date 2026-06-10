@@ -1,0 +1,60 @@
+<svg width="476pt" height="494pt" viewBox="0.00 0.00 476.00 494.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 489.6)">
+<title>WhyTwoClients</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-489.6 472.12,-489.6 472.12,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-465.4" font-family="Arial" font-size="18.00">Причина существования двух etcd-клиентов в Patroni</text>
+<!-- history -->
+<g id="node1" class="node">
+<title>history</title>
+<polygon fill="#e8f0fe" stroke="black" points="319.02,-456 149.09,-456 149.09,-304 319.02,-304 319.02,-456"/>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-443" font-family="Arial" font-size="10.00">История:</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-431" font-family="Arial" font-size="10.00">Patroni изначально использовал</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-419" font-family="Arial" font-size="10.00">python-etcd (etcd v2 API)</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-407" font-family="Arial" font-size="10.00">с секцией 'etcd:' в конфиге</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-383" font-family="Arial" font-size="10.00">В 2020 etcd 3.4 объявил</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-371" font-family="Arial" font-size="10.00">v2 API устаревшим</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-347" font-family="Arial" font-size="10.00">В 2021 Patroni добавил</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-335" font-family="Arial" font-size="10.00">поддержку etcd v3 API</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-323" font-family="Arial" font-size="10.00">через секцию 'etcd3:'</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-311" font-family="Arial" font-size="10.00">в конфигурации</text>
+</g>
+<!-- compatibility -->
+<g id="node2" class="node">
+<title>compatibility</title>
+<polygon fill="#fff3e0" stroke="black" points="338.44,-268 129.68,-268 129.68,-164 338.44,-164 338.44,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-255" font-family="Arial" font-size="10.00">Обратная совместимость:</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-243" font-family="Arial" font-size="10.00">'это' секция → python-etcd (v2)</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-231" font-family="Arial" font-size="10.00">  - для старых etcd (2.x, 3.0-3.3)</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-219" font-family="Arial" font-size="10.00">  - для тех, кто включил v2 API</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-195" font-family="Arial" font-size="10.00">'etcd3:' секция → встроенный клиент (v3)</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-183" font-family="Arial" font-size="10.00">  - для etcd 3.0+</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-171" font-family="Arial" font-size="10.00">  - рекомендуется для новых установок</text>
+</g>
+<!-- history&#45;&gt;compatibility -->
+<g id="edge1" class="edge">
+<title>history-&gt;compatibility</title>
+<path fill="none" stroke="black" d="M234.06,-303.76C234.06,-303.76 234.06,-279.69 234.06,-279.69"/>
+<polygon fill="black" stroke="black" points="237.56,-279.69 234.06,-269.69 230.56,-279.69 237.56,-279.69"/>
+</g>
+<!-- our_case -->
+<g id="node3" class="node">
+<title>our_case</title>
+<polygon fill="#c8e6c9" stroke="black" points="338.9,-128 129.22,-128 129.22,0 338.9,0 338.9,-128"/>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-115" font-family="Arial" font-size="10.00">Наш случай:</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-103" font-family="Arial" font-size="10.00">etcd 3.3.25</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-91" font-family="Arial" font-size="10.00">v2 API включён (ETCD_ENABLE_V2=true)</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-79" font-family="Arial" font-size="10.00">НО python-etcd не может</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-67" font-family="Arial" font-size="10.00">создать lock через v2 в etcd 3.3</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-43" font-family="Arial" font-size="10.00">Решение:</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-31" font-family="Arial" font-size="10.00">Переход на etcd3: в конфиге</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-19" font-family="Arial" font-size="10.00">Использует v3 API</text>
+<text xml:space="preserve" text-anchor="middle" x="234.06" y="-7" font-family="Arial" font-size="10.00">Lock работает идеально</text>
+</g>
+<!-- compatibility&#45;&gt;our_case -->
+<g id="edge2" class="edge">
+<title>compatibility-&gt;our_case</title>
+<path fill="none" stroke="black" d="M234.06,-163.69C234.06,-163.69 234.06,-140.01 234.06,-140.01"/>
+<polygon fill="black" stroke="black" points="237.56,-140.01 234.06,-130.01 230.56,-140.01 237.56,-140.01"/>
+</g>
+</g>
+</svg>

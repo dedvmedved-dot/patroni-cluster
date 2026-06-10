@@ -1,0 +1,2 @@
+sk@skhome01:~/patroni-cluster$ ssh ubuntu@192.168.122.50 ss -tlnp | grep 5000
+LISTEN 0      100          0.0.0.0:5000      0.0.0.0:*          

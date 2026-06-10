@@ -1,0 +1,52 @@
+---
+- name: Установка зависимостей
+  apt:
+    name:
+      - python3-pip
+      - python3-psycopg2
+      - postgresql
+      - postgresql-contrib
+    state: present
+    update_cache: yes
+
+- name: Установка Patroni через pip
+  pip:
+    name:
+      - patroni
+      - patroni[etcd]
+      - psycopg2-binary
+    state: present
+
+- name: Остановка PostgreSQL
+  systemd:
+    name: postgresql
+    state: stopped
+    enabled: no
+
+- name: Создание директории Patroni
+  file:
+    path: /etc/patroni
+    state: directory
+    owner: postgres
+    group: postgres
+
+- name: Настройка Patroni
+  template:
+    src: patroni.yml.j2
+    dest: /etc/patroni/patroni.yml
+    owner: postgres
+    group: postgres
+  notify: restart patroni
+
+- name: Создание systemd unit
+  template:
+    src: patroni.service.j2
+    dest: /etc/systemd/system/patroni.service
+  notify: restart patroni
+
+- name: Запуск Patroni
+  systemd:
+    name: patroni
+    state: started
+    enabled: yes
+    daemon_reload: yes

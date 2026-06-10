@@ -1,0 +1,273 @@
+<svg width="897pt" height="1098pt" viewBox="0.00 0.00 897.00 1098.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1093.65)">
+<title>PatroniArchitecture</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1093.65 893,-1093.65 893,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="444.5" y="-1067.65" font-family="Arial" font-size="20.00">Архитектура Patroni Cluster</text>
+<g id="clust1" class="cluster">
+<title>cluster_clients</title>
+<polygon fill="#e8f0fe" stroke="black" points="241,-961.4 241,-1049.65 397,-1049.65 397,-961.4 241,-961.4"/>
+<text xml:space="preserve" text-anchor="middle" x="319" y="-1033.95" font-family="Arial" font-size="13.00">Клиенты приложений</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_haproxy</title>
+<polygon fill="#fce8e6" stroke="#ea4335" points="259,-774.8 259,-902.8 444,-902.8 444,-774.8 259,-774.8"/>
+<text xml:space="preserve" text-anchor="middle" x="351.5" y="-886.2" font-family="Arial" font-size="14.00">Балансировщик (HAProxy)</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_pg</title>
+<polygon fill="#e6f4ea" stroke="#34a853" points="217,-417.4 217,-716.2 750,-716.2 750,-417.4 217,-417.4"/>
+<text xml:space="preserve" text-anchor="middle" x="483.5" y="-699.6" font-family="Arial" font-size="14.00">PostgreSQL + Patroni Cluster</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_etcd</title>
+<polygon fill="#fff3e0" stroke="#fb8c00" points="597,-8 597,-358.8 881,-358.8 881,-8 597,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="739" y="-342.2" font-family="Arial" font-size="14.00">Сервис-дискавери (etcd)</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_management</title>
+<polygon fill="#e0e0e0" stroke="black" points="482,-961.92 482,-1049.12 746,-1049.12 746,-961.92 482,-961.92"/>
+<text xml:space="preserve" text-anchor="middle" x="614" y="-1033.42" font-family="Arial" font-size="13.00">Infrastructure as Code</text>
+</g>
+<!-- app -->
+<g id="node1" class="node">
+<title>app</title>
+<ellipse fill="#bbdefb" stroke="black" cx="319" cy="-993.72" rx="70.09" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="319" y="-997.02" font-family="Arial" font-size="11.00">Веб-приложение</text>
+<text xml:space="preserve" text-anchor="middle" x="319" y="-983.82" font-family="Arial" font-size="11.00">или psql клиент</text>
+</g>
+<!-- haproxy -->
+<g id="node2" class="node">
+<title>haproxy</title>
+<polygon fill="#ffcdd2" stroke="black" points="425.02,-870 276.98,-870 276.98,-782.8 425.02,-782.8 425.02,-870"/>
+<text xml:space="preserve" text-anchor="middle" x="351" y="-856.1" font-family="Arial" font-size="11.00">haproxy</text>
+<text xml:space="preserve" text-anchor="middle" x="351" y="-842.9" font-family="Arial" font-size="11.00">192.168.122.50:5000</text>
+<text xml:space="preserve" text-anchor="middle" x="351" y="-829.7" font-family="Arial" font-size="11.00">Health check: GET /master</text>
+<text xml:space="preserve" text-anchor="middle" x="351" y="-816.5" font-family="Arial" font-size="11.00">на порту 8008</text>
+<text xml:space="preserve" text-anchor="middle" x="351" y="-803.3" font-family="Arial" font-size="11.00">Направляет запросы</text>
+<text xml:space="preserve" text-anchor="middle" x="351" y="-790.1" font-family="Arial" font-size="11.00">только на Leader</text>
+</g>
+<!-- app&#45;&gt;haproxy -->
+<g id="edge8" class="edge">
+<title>app-&gt;haproxy</title>
+<path fill="none" stroke="#ea4335" stroke-width="2" d="M333.03,-969.75C333.03,-969.75 333.03,-883.45 333.03,-883.45"/>
+<polygon fill="#ea4335" stroke="#ea4335" stroke-width="2" points="336.53,-883.45 333.03,-873.45 329.53,-883.45 336.53,-883.45"/>
+<text xml:space="preserve" text-anchor="middle" x="348.75" y="-931.8" font-family="Times,serif" font-size="14.00">Запрос на</text>
+<text xml:space="preserve" text-anchor="middle" x="348.75" y="-915" font-family="Times,serif" font-size="14.00">порт 5000</text>
+</g>
+<!-- node1 -->
+<g id="node3" class="node">
+<title>node1</title>
+<polygon fill="#a5d6a7" stroke="black" points="592.35,-683.4 495.65,-683.4 495.65,-596.2 592.35,-596.2 592.35,-683.4"/>
+<text xml:space="preserve" text-anchor="middle" x="544" y="-669.5" font-family="Arial" font-size="11.00">pg-node1</text>
+<text xml:space="preserve" text-anchor="middle" x="544" y="-656.3" font-family="Arial" font-size="11.00">192.168.122.41</text>
+<text xml:space="preserve" text-anchor="middle" x="544" y="-643.1" font-family="Arial" font-size="11.00">PostgreSQL 14</text>
+<text xml:space="preserve" text-anchor="middle" x="544" y="-629.9" font-family="Arial" font-size="11.00">Patroni</text>
+<text xml:space="preserve" text-anchor="middle" x="544" y="-616.7" font-family="Arial" font-size="11.00">REST API :8008</text>
+<text xml:space="preserve" text-anchor="middle" x="544" y="-603.5" font-family="Arial" font-size="11.00">Роль: Leader</text>
+</g>
+<!-- haproxy&#45;&gt;node1 -->
+<g id="edge9" class="edge">
+<title>haproxy-&gt;node1</title>
+<path fill="none" stroke="#ea4335" stroke-width="2" d="M406.13,-782.7C406.13,-727.6 406.13,-640 406.13,-640 406.13,-640 482.37,-640 482.37,-640"/>
+<polygon fill="#ea4335" stroke="#ea4335" stroke-width="2" points="482.37,-643.5 492.37,-640 482.37,-636.5 482.37,-643.5"/>
+<text xml:space="preserve" text-anchor="middle" x="445.84" y="-745.2" font-family="Times,serif" font-size="14.00">READ/WRITE</text>
+<text xml:space="preserve" text-anchor="middle" x="445.84" y="-728.4" font-family="Times,serif" font-size="14.00">(только Leader)</text>
+</g>
+<!-- node2 -->
+<g id="node4" class="node">
+<title>node2</title>
+<polygon fill="#c8e6c9" stroke="black" points="609.35,-512.6 512.65,-512.6 512.65,-425.4 609.35,-425.4 609.35,-512.6"/>
+<text xml:space="preserve" text-anchor="middle" x="561" y="-498.7" font-family="Arial" font-size="11.00">pg-node2</text>
+<text xml:space="preserve" text-anchor="middle" x="561" y="-485.5" font-family="Arial" font-size="11.00">192.168.122.42</text>
+<text xml:space="preserve" text-anchor="middle" x="561" y="-472.3" font-family="Arial" font-size="11.00">PostgreSQL 14</text>
+<text xml:space="preserve" text-anchor="middle" x="561" y="-459.1" font-family="Arial" font-size="11.00">Patroni</text>
+<text xml:space="preserve" text-anchor="middle" x="561" y="-445.9" font-family="Arial" font-size="11.00">REST API :8008</text>
+<text xml:space="preserve" text-anchor="middle" x="561" y="-432.7" font-family="Arial" font-size="11.00">Роль: Replica</text>
+</g>
+<!-- haproxy&#45;&gt;node2 -->
+<g id="edge10" class="edge">
+<title>haproxy-&gt;node2</title>
+<path fill="none" stroke="#ea4335" stroke-dasharray="5,2" d="M387.24,-782.55C387.24,-691.64 387.24,-491 387.24,-491 387.24,-491 501.09,-491 501.09,-491"/>
+<polygon fill="#ea4335" stroke="#ea4335" points="501.09,-494.5 511.09,-491 501.09,-487.5 501.09,-494.5"/>
+<text xml:space="preserve" text-anchor="middle" x="226.75" y="-644" font-family="Times,serif" font-size="14.00">Только если</text>
+<text xml:space="preserve" text-anchor="middle" x="226.75" y="-627.2" font-family="Times,serif" font-size="14.00">стал Leader</text>
+</g>
+<!-- node3 -->
+<g id="node5" class="node">
+<title>node3</title>
+<polygon fill="#c8e6c9" stroke="black" points="368.35,-512.6 271.65,-512.6 271.65,-425.4 368.35,-425.4 368.35,-512.6"/>
+<text xml:space="preserve" text-anchor="middle" x="320" y="-498.7" font-family="Arial" font-size="11.00">pg-node3</text>
+<text xml:space="preserve" text-anchor="middle" x="320" y="-485.5" font-family="Arial" font-size="11.00">192.168.122.43</text>
+<text xml:space="preserve" text-anchor="middle" x="320" y="-472.3" font-family="Arial" font-size="11.00">PostgreSQL 14</text>
+<text xml:space="preserve" text-anchor="middle" x="320" y="-459.1" font-family="Arial" font-size="11.00">Patroni</text>
+<text xml:space="preserve" text-anchor="middle" x="320" y="-445.9" font-family="Arial" font-size="11.00">REST API :8008</text>
+<text xml:space="preserve" text-anchor="middle" x="320" y="-432.7" font-family="Arial" font-size="11.00">Роль: Replica</text>
+</g>
+<!-- haproxy&#45;&gt;node3 -->
+<g id="edge11" class="edge">
+<title>haproxy-&gt;node3</title>
+<path fill="none" stroke="#ea4335" stroke-dasharray="5,2" d="M322.67,-782.58C322.67,-782.58 322.67,-524.42 322.67,-524.42"/>
+<polygon fill="#ea4335" stroke="#ea4335" points="326.17,-524.42 322.67,-514.42 319.17,-524.42 326.17,-524.42"/>
+<text xml:space="preserve" text-anchor="middle" x="36.75" y="-644" font-family="Times,serif" font-size="14.00">Только если</text>
+<text xml:space="preserve" text-anchor="middle" x="36.75" y="-627.2" font-family="Times,serif" font-size="14.00">стал Leader</text>
+</g>
+<!-- node1&#45;&gt;node2 -->
+<g id="edge1" class="edge">
+<title>node1-&gt;node2</title>
+<path fill="none" stroke="#34a853" stroke-width="2" d="M539.22,-595.81C539.22,-595.81 539.22,-525.86 539.22,-525.86"/>
+<polygon fill="#34a853" stroke="#34a853" stroke-width="2" points="542.72,-525.86 539.22,-515.86 535.72,-525.86 542.72,-525.86"/>
+<text xml:space="preserve" text-anchor="middle" x="709.27" y="-558.6" font-family="Times,serif" font-size="14.00">Streaming</text>
+<text xml:space="preserve" text-anchor="middle" x="709.27" y="-541.8" font-family="Times,serif" font-size="14.00">Replication</text>
+</g>
+<!-- node1&#45;&gt;node3 -->
+<g id="edge2" class="edge">
+<title>node1-&gt;node3</title>
+<path fill="none" stroke="#34a853" stroke-width="2" d="M501.31,-595.81C501.31,-545.21 501.31,-469 501.31,-469 501.31,-469 381.62,-469 381.62,-469"/>
+<polygon fill="#34a853" stroke="#34a853" stroke-width="2" points="381.62,-465.5 371.62,-469 381.62,-472.5 381.62,-465.5"/>
+<text xml:space="preserve" text-anchor="middle" x="315.27" y="-558.6" font-family="Times,serif" font-size="14.00">Streaming</text>
+<text xml:space="preserve" text-anchor="middle" x="315.27" y="-541.8" font-family="Times,serif" font-size="14.00">Replication</text>
+</g>
+<!-- etcd1 -->
+<g id="node6" class="node">
+<title>etcd1</title>
+<polygon fill="#ffe0b2" stroke="black" points="805.23,-326 712.77,-326 712.77,-278.4 805.23,-278.4 805.23,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="759" y="-312.1" font-family="Arial" font-size="11.00">etcd-node1</text>
+<text xml:space="preserve" text-anchor="middle" x="759" y="-298.9" font-family="Arial" font-size="11.00">192.168.122.51</text>
+<text xml:space="preserve" text-anchor="middle" x="759" y="-285.7" font-family="Arial" font-size="11.00">Raft Leader</text>
+</g>
+<!-- node1&#45;&gt;etcd1 -->
+<g id="edge12" class="edge">
+<title>node1-&gt;etcd1</title>
+<path fill="none" stroke="#fb8c00" stroke-dasharray="1,5" d="M592.63,-640C646.39,-640 725.48,-640 725.48,-640 725.48,-640 725.48,-338.01 725.48,-338.01"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" points="728.98,-338.01 725.48,-328.01 721.98,-338.01 728.98,-338.01"/>
+<text xml:space="preserve" text-anchor="middle" x="801" y="-473.2" font-family="Times,serif" font-size="14.00">Запись</text>
+<text xml:space="preserve" text-anchor="middle" x="801" y="-456.4" font-family="Times,serif" font-size="14.00">конфигурации</text>
+</g>
+<!-- node2&#45;&gt;node1 -->
+<g id="edge3" class="edge">
+<title>node2-&gt;node1</title>
+<path fill="none" stroke="#34a853" stroke-dasharray="5,2" d="M565.78,-512.99C565.78,-512.99 565.78,-584.45 565.78,-584.45"/>
+<polygon fill="#34a853" stroke="#34a853" points="562.28,-584.45 565.78,-594.45 569.28,-584.45 562.28,-584.45"/>
+<text xml:space="preserve" text-anchor="middle" x="579.18" y="-558.6" font-family="Times,serif" font-size="14.00">Если Leader</text>
+<text xml:space="preserve" text-anchor="middle" x="579.18" y="-541.8" font-family="Times,serif" font-size="14.00">меняется</text>
+</g>
+<!-- node2&#45;&gt;etcd1 -->
+<g id="edge13" class="edge">
+<title>node2-&gt;etcd1</title>
+<path fill="none" stroke="#fb8c00" stroke-dasharray="1,5" d="M609.73,-469C656.19,-469 719.12,-469 719.12,-469 719.12,-469 719.12,-337.97 719.12,-337.97"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" points="722.62,-337.97 719.12,-327.97 715.62,-337.97 722.62,-337.97"/>
+<text xml:space="preserve" text-anchor="middle" x="643" y="-387.8" font-family="Times,serif" font-size="14.00">Чтение</text>
+<text xml:space="preserve" text-anchor="middle" x="643" y="-371" font-family="Times,serif" font-size="14.00">конфигурации</text>
+</g>
+<!-- node3&#45;&gt;node1 -->
+<g id="edge4" class="edge">
+<title>node3-&gt;node1</title>
+<path fill="none" stroke="#34a853" stroke-dasharray="5,2" d="M368.64,-447C424.04,-447 506.98,-447 506.98,-447 506.98,-447 506.98,-584.54 506.98,-584.54"/>
+<polygon fill="#34a853" stroke="#34a853" points="503.48,-584.54 506.98,-594.54 510.48,-584.54 503.48,-584.54"/>
+<text xml:space="preserve" text-anchor="middle" x="446.18" y="-558.6" font-family="Times,serif" font-size="14.00">Если Leader</text>
+<text xml:space="preserve" text-anchor="middle" x="446.18" y="-541.8" font-family="Times,serif" font-size="14.00">меняется</text>
+</g>
+<!-- node3&#45;&gt;etcd1 -->
+<g id="edge14" class="edge">
+<title>node3-&gt;etcd1</title>
+<path fill="none" stroke="#fb8c00" stroke-dasharray="1,5" d="M320,-425.12C320,-375.64 320,-302 320,-302 320,-302 700.92,-302 700.92,-302"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" points="700.92,-305.5 710.92,-302 700.92,-298.5 700.92,-305.5"/>
+<text xml:space="preserve" text-anchor="middle" x="400" y="-387.8" font-family="Times,serif" font-size="14.00">Чтение</text>
+<text xml:space="preserve" text-anchor="middle" x="400" y="-371" font-family="Times,serif" font-size="14.00">конфигурации</text>
+</g>
+<!-- etcd2 -->
+<g id="node7" class="node">
+<title>etcd2</title>
+<polygon fill="#ffe0b2" stroke="black" points="697.23,-194.8 604.77,-194.8 604.77,-147.2 697.23,-147.2 697.23,-194.8"/>
+<text xml:space="preserve" text-anchor="middle" x="651" y="-180.9" font-family="Arial" font-size="11.00">etcd-node2</text>
+<text xml:space="preserve" text-anchor="middle" x="651" y="-167.7" font-family="Arial" font-size="11.00">192.168.122.52</text>
+<text xml:space="preserve" text-anchor="middle" x="651" y="-154.5" font-family="Arial" font-size="11.00">Raft Follower</text>
+</g>
+<!-- etcd1&#45;&gt;etcd2 -->
+<g id="edge5" class="edge">
+<title>etcd1-&gt;etcd2</title>
+<path fill="none" stroke="#fb8c00" stroke-width="2" d="M699.47,-290C699.47,-290 677.43,-290 677.43,-290 677.43,-290 677.43,-208.11 677.43,-208.11"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="699.47,-293.5 709.47,-290 699.47,-286.5 699.47,-293.5"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="680.93,-208.11 677.43,-198.11 673.93,-208.11 680.93,-208.11"/>
+<text xml:space="preserve" text-anchor="middle" x="734.95" y="-240.8" font-family="Times,serif" font-size="14.00">Raft</text>
+<text xml:space="preserve" text-anchor="middle" x="734.95" y="-224" font-family="Times,serif" font-size="14.00">Consensus</text>
+</g>
+<!-- etcd3 -->
+<g id="node8" class="node">
+<title>etcd3</title>
+<polygon fill="#ffe0b2" stroke="black" points="805.23,-63.6 712.77,-63.6 712.77,-16 805.23,-16 805.23,-63.6"/>
+<text xml:space="preserve" text-anchor="middle" x="759" y="-49.7" font-family="Arial" font-size="11.00">etcd-node3</text>
+<text xml:space="preserve" text-anchor="middle" x="759" y="-36.5" font-family="Arial" font-size="11.00">192.168.122.53</text>
+<text xml:space="preserve" text-anchor="middle" x="759" y="-23.3" font-family="Arial" font-size="11.00">Raft Follower</text>
+</g>
+<!-- etcd2&#45;&gt;etcd3 -->
+<g id="edge6" class="edge">
+<title>etcd2-&gt;etcd3</title>
+<path fill="none" stroke="#fb8c00" stroke-width="2" d="M710.59,-171C710.59,-171 743.59,-171 743.59,-171 743.59,-171 743.59,-76.89 743.59,-76.89"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="710.59,-167.5 700.59,-171 710.59,-174.5 710.59,-167.5"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="747.09,-76.89 743.59,-66.89 740.09,-76.89 747.09,-76.89"/>
+<text xml:space="preserve" text-anchor="middle" x="734.95" y="-109.6" font-family="Times,serif" font-size="14.00">Raft</text>
+<text xml:space="preserve" text-anchor="middle" x="734.95" y="-92.8" font-family="Times,serif" font-size="14.00">Consensus</text>
+</g>
+<!-- etcd3&#45;&gt;etcd1 -->
+<g id="edge7" class="edge">
+<title>etcd3-&gt;etcd1</title>
+<path fill="none" stroke="#fb8c00" stroke-width="2" d="M774.41,-77.04C774.41,-77.04 774.41,-265.02 774.41,-265.02"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="777.91,-77.04 774.41,-67.04 770.91,-77.04 777.91,-77.04"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="770.91,-265.02 774.41,-275.02 777.91,-265.02 770.91,-265.02"/>
+<text xml:space="preserve" text-anchor="middle" x="842.95" y="-175.2" font-family="Times,serif" font-size="14.00">Raft</text>
+<text xml:space="preserve" text-anchor="middle" x="842.95" y="-158.4" font-family="Times,serif" font-size="14.00">Consensus</text>
+</g>
+<!-- tf -->
+<g id="node9" class="node">
+<title>tf</title>
+<polygon fill="#bdbdbd" stroke="black" points="579.68,-1011.72 490.32,-1011.72 490.32,-975.72 579.68,-975.72 579.68,-1011.72"/>
+<text xml:space="preserve" text-anchor="middle" x="535" y="-997.02" font-family="Arial" font-size="11.00">Terraform</text>
+<text xml:space="preserve" text-anchor="middle" x="535" y="-983.82" font-family="Arial" font-size="11.00">Создание 7 ВМ</text>
+</g>
+<!-- tf&#45;&gt;haproxy -->
+<g id="edge17" class="edge">
+<title>tf-&gt;haproxy</title>
+<path fill="none" stroke="#616161" stroke-dasharray="1,5" d="M489.89,-994C453.06,-994 407.06,-994 407.06,-994 407.06,-994 407.06,-881.95 407.06,-881.95"/>
+<polygon fill="#616161" stroke="#616161" points="410.56,-881.95 407.06,-871.95 403.56,-881.95 410.56,-881.95"/>
+</g>
+<!-- tf&#45;&gt;node1 -->
+<g id="edge15" class="edge">
+<title>tf-&gt;node1</title>
+<path fill="none" stroke="#616161" stroke-dasharray="1,5" d="M537.66,-975.69C537.66,-975.69 537.66,-695.18 537.66,-695.18"/>
+<polygon fill="#616161" stroke="#616161" points="541.16,-695.18 537.66,-685.18 534.16,-695.18 541.16,-695.18"/>
+</g>
+<!-- tf&#45;&gt;etcd1 -->
+<g id="edge16" class="edge">
+<title>tf-&gt;etcd1</title>
+<path fill="none" stroke="#616161" stroke-dasharray="1,5" d="M580.07,-1000C601.96,-1000 623.59,-1000 623.59,-1000 623.59,-1000 623.59,-314 623.59,-314 623.59,-314 700.88,-314 700.88,-314"/>
+<polygon fill="#616161" stroke="#616161" points="700.88,-317.5 710.88,-314 700.88,-310.5 700.88,-317.5"/>
+</g>
+<!-- ansible -->
+<g id="node10" class="node">
+<title>ansible</title>
+<polygon fill="#bdbdbd" stroke="black" points="738.18,-1017.52 637.82,-1017.52 637.82,-969.92 738.18,-969.92 738.18,-1017.52"/>
+<text xml:space="preserve" text-anchor="middle" x="688" y="-1003.62" font-family="Arial" font-size="11.00">Ansible</text>
+<text xml:space="preserve" text-anchor="middle" x="688" y="-990.42" font-family="Arial" font-size="11.00">Настройка etcd,</text>
+<text xml:space="preserve" text-anchor="middle" x="688" y="-977.22" font-family="Arial" font-size="11.00">Patroni, HAProxy</text>
+</g>
+<!-- ansible&#45;&gt;haproxy -->
+<g id="edge20" class="edge">
+<title>ansible-&gt;haproxy</title>
+<path fill="none" stroke="#616161" stroke-dasharray="5,2" d="M657.62,-969.69C657.62,-923.32 657.62,-826 657.62,-826 657.62,-826 436.74,-826 436.74,-826"/>
+<polygon fill="#616161" stroke="#616161" points="436.74,-822.5 426.74,-826 436.74,-829.5 436.74,-822.5"/>
+</g>
+<!-- ansible&#45;&gt;node1 -->
+<g id="edge18" class="edge">
+<title>ansible-&gt;node1</title>
+<path fill="none" stroke="#616161" stroke-dasharray="5,2" d="M637.6,-988C611.91,-988 586.01,-988 586.01,-988 586.01,-988 586.01,-695.41 586.01,-695.41"/>
+<polygon fill="#616161" stroke="#616161" points="589.51,-695.41 586.01,-685.41 582.51,-695.41 589.51,-695.41"/>
+</g>
+<!-- ansible&#45;&gt;etcd1 -->
+<g id="edge19" class="edge">
+<title>ansible-&gt;etcd1</title>
+<path fill="none" stroke="#616161" stroke-dasharray="5,2" d="M731.83,-969.52C731.83,-969.52 731.83,-337.72 731.83,-337.72"/>
+<polygon fill="#616161" stroke="#616161" points="735.33,-337.72 731.83,-327.72 728.33,-337.72 735.33,-337.72"/>
+</g>
+</g>
+</svg>

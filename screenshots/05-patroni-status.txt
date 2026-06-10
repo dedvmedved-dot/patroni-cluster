@@ -1,0 +1,8 @@
+sk@skhome01:~/patroni-cluster$ ssh ubuntu@192.168.122.41 sudo patronictl -c /etc/patroni/patroni.yml list
++ Cluster: postgres-cluster (7649773048994558807) ---+-------------+-----+------------+-----+
+| Member   | Host           | Role    | State   | TL | Receive LSN | Lag | Replay LSN | Lag |
++----------+----------------+---------+---------+----+-------------+-----+------------+-----+
+| pg-node1 | 192.168.122.41 | Leader  | running |  2 |             |     |            |     |
+| pg-node2 | 192.168.122.42 | Replica | running |  1 |     unknown |     |  0/7D60000 |   3 |
+| pg-node3 | 192.168.122.43 | Replica | running |  2 |     unknown |     |  0/80001B8 |   0 |
++----------+----------------+---------+---------+----+-------------+-----+------------+-----+

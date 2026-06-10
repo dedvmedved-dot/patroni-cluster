@@ -1,0 +1,13 @@
+sk@skhome01:~/patroni-cluster$ ssh ubuntu@192.168.122.41 head -12 /etc/patroni/patroni.yml
+scope: postgres-cluster
+name: pg-node1
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: 192.168.122.41:8008
+etcd3:
+  hosts: 192.168.122.51:2379
+  protocol: http
+  use_proxies: false
+bootstrap:
+  dcs:
+    ttl: 30

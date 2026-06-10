@@ -1,0 +1,94 @@
+<svg width="384pt" height="762pt" viewBox="0.00 0.00 384.00 762.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 757.69)">
+<title>RootCauseAnalysis</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-757.69 380.11,-757.69 380.11,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-733.49" font-family="Arial" font-size="18.00">Анализ корневой причины: etcd v2 vs etcd3</text>
+<!-- symptom -->
+<g id="node1" class="node">
+<title>symptom</title>
+<polygon fill="#ffcdd2" stroke="black" points="264.91,-650.49 264.91,-693.6 219.89,-724.09 156.22,-724.09 111.2,-693.6 111.2,-650.49 156.22,-620 219.89,-620 264.91,-650.49"/>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-693.04" font-family="Arial" font-size="10.00">Симптом:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-681.04" font-family="Arial" font-size="10.00">Patroni пишет</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-669.04" font-family="Arial" font-size="10.00">'Lock owner: None'</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-657.04" font-family="Arial" font-size="10.00">'waiting for leader</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-645.04" font-family="Arial" font-size="10.00">to bootstrap'</text>
+</g>
+<!-- hypotheses -->
+<g id="node2" class="node">
+<title>hypotheses</title>
+<polygon fill="#fff3e0" stroke="black" points="289.97,-584 86.15,-584 86.15,-492 289.97,-492 289.97,-584"/>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-571" font-family="Arial" font-size="10.00">Проверенные гипотезы:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-559" font-family="Arial" font-size="10.00">❌ etcd не запущен → запущен</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-547" font-family="Arial" font-size="10.00">❌ Сеть закрыта → порты открыты</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-535" font-family="Arial" font-size="10.00">❌ etcd v2 API отключён → включён</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-523" font-family="Arial" font-size="10.00">❌ python-etcd не может lock → может!</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-511" font-family="Arial" font-size="10.00">❌ Ключи не в том пространстве → v2/v3</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-499" font-family="Arial" font-size="10.00">❌ AppArmor блокирует → отключён</text>
+</g>
+<!-- symptom&#45;&gt;hypotheses -->
+<g id="edge1" class="edge">
+<title>symptom-&gt;hypotheses</title>
+<path fill="none" stroke="black" d="M188.06,-619.84C188.06,-619.84 188.06,-595.69 188.06,-595.69"/>
+<polygon fill="black" stroke="black" points="191.56,-595.69 188.06,-585.69 184.56,-595.69 191.56,-595.69"/>
+</g>
+<!-- discovery -->
+<g id="node3" class="node">
+<title>discovery</title>
+<polygon fill="#ffe0b2" stroke="black" points="276.36,-456 99.75,-456 99.75,-316 276.36,-316 276.36,-456"/>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-443" font-family="Arial" font-size="10.00">Ключевое открытие:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-431" font-family="Arial" font-size="10.00">В исходном конфиге:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-419" font-family="Arial" font-size="10.00">  etcd:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-407" font-family="Arial" font-size="10.00">    host: 192.168.122.51:2379</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-383" font-family="Arial" font-size="10.00">А должно быть:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-371" font-family="Arial" font-size="10.00">  etcd3:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-359" font-family="Arial" font-size="10.00">    hosts: 192.168.122.51:2379,...</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-335" font-family="Arial" font-size="10.00">etcd: → python-etcd (v2 API)</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-323" font-family="Arial" font-size="10.00">etcd3: → встроенный etcd3-клиент</text>
+</g>
+<!-- hypotheses&#45;&gt;discovery -->
+<g id="edge2" class="edge">
+<title>hypotheses-&gt;discovery</title>
+<path fill="none" stroke="black" d="M188.06,-491.57C188.06,-491.57 188.06,-468.01 188.06,-468.01"/>
+<polygon fill="black" stroke="black" points="191.56,-468.01 188.06,-458.01 184.56,-468.01 191.56,-468.01"/>
+</g>
+<!-- technical -->
+<g id="node4" class="node">
+<title>technical</title>
+<polygon fill="#ffe0b2" stroke="black" points="278.31,-280 97.81,-280 97.81,-140 278.31,-140 278.31,-280"/>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-267" font-family="Arial" font-size="10.00">Техническая причина:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-255" font-family="Arial" font-size="10.00">Patroni 4.x имеет ДВА etcd-клиента:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-243" font-family="Arial" font-size="10.00">1. patroni/dcs/etcd.py</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-231" font-family="Arial" font-size="10.00">   → import etcd (python-etcd)</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-219" font-family="Arial" font-size="10.00">   → etcd v2 API</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-207" font-family="Arial" font-size="10.00">   → НЕ работает с etcd 3.3</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-183" font-family="Arial" font-size="10.00">2. patroni/dcs/etcd3.py</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-171" font-family="Arial" font-size="10.00">   → встроенный HTTP-клиент</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-159" font-family="Arial" font-size="10.00">   → etcd v3 API</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-147" font-family="Arial" font-size="10.00">   → работает идеально</text>
+</g>
+<!-- discovery&#45;&gt;technical -->
+<g id="edge3" class="edge">
+<title>discovery-&gt;technical</title>
+<path fill="none" stroke="black" d="M188.06,-315.68C188.06,-315.68 188.06,-292.01 188.06,-292.01"/>
+<polygon fill="black" stroke="black" points="191.56,-292.01 188.06,-282.01 184.56,-292.01 191.56,-292.01"/>
+</g>
+<!-- fix -->
+<g id="node5" class="node">
+<title>fix</title>
+<polygon fill="#c8e6c9" stroke="black" stroke-width="2" points="266.9,-104 109.21,-104 109.21,0 266.9,0 266.9,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-91" font-family="Arial" font-size="10.00">Решение:</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-79" font-family="Arial" font-size="10.00">Заменить 'etcd:' на 'etcd3:'</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-67" font-family="Arial" font-size="10.00">в patroni.yml</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-43" font-family="Arial" font-size="10.00">Результат: мгновенный успех</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-31" font-family="Arial" font-size="10.00">Role: Leader</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-19" font-family="Arial" font-size="10.00">State: running</text>
+<text xml:space="preserve" text-anchor="middle" x="188.06" y="-7" font-family="Arial" font-size="10.00">TL: 1</text>
+</g>
+<!-- technical&#45;&gt;fix -->
+<g id="edge4" class="edge">
+<title>technical-&gt;fix</title>
+<path fill="none" stroke="black" d="M188.06,-139.78C188.06,-139.78 188.06,-116.45 188.06,-116.45"/>
+<polygon fill="black" stroke="black" points="191.56,-116.45 188.06,-106.45 184.56,-116.45 191.56,-116.45"/>
+</g>
+</g>
+</svg>

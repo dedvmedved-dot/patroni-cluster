@@ -1,0 +1,143 @@
+<svg width="634pt" height="313pt" viewBox="0.00 0.00 634.00 313.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 309)">
+<title>EtcdKeys</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-309 629.77,-309 629.77,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="312.89" y="-284.8" font-family="Arial" font-size="18.00">Структура ключей Patroni в etcd</text>
+<!-- root -->
+<g id="node1" class="node">
+<title>root</title>
+<polygon fill="#e8f0fe" stroke="black" points="392.29,-275.4 297.26,-275.4 297.26,-239.4 398.29,-239.4 398.29,-269.4 392.29,-275.4"/>
+<polyline fill="none" stroke="black" points="392.29,-275.4 392.29,-269.4"/>
+<polyline fill="none" stroke="black" points="398.29,-269.4 392.29,-269.4"/>
+<text xml:space="preserve" text-anchor="middle" x="347.77" y="-260.1" font-family="Arial" font-size="9.00">/db/postgres-cluster/</text>
+<text xml:space="preserve" text-anchor="middle" x="347.77" y="-249.3" font-family="Arial" font-size="9.00">(корень namespace)</text>
+</g>
+<!-- leader -->
+<g id="node2" class="node">
+<title>leader</title>
+<polygon fill="#ffcdd2" stroke="black" points="145.54,-175.8 0,-175.8 0,-71.4 151.54,-71.4 151.54,-169.8 145.54,-175.8"/>
+<polyline fill="none" stroke="black" points="145.54,-175.8 145.54,-169.8"/>
+<polyline fill="none" stroke="black" points="151.54,-169.8 145.54,-169.8"/>
+<text xml:space="preserve" text-anchor="middle" x="75.77" y="-163.7" font-family="Arial" font-size="9.00">leader</text>
+<text xml:space="preserve" text-anchor="middle" x="75.77" y="-152.9" font-family="Arial" font-size="9.00">Значение: pg-node1</text>
+<text xml:space="preserve" text-anchor="middle" x="75.77" y="-142.1" font-family="Arial" font-size="9.00">TTL: 30 сек</text>
+<text xml:space="preserve" text-anchor="middle" x="75.77" y="-121.3" font-family="Arial" font-size="9.00">Самый важный ключ!</text>
+<text xml:space="preserve" text-anchor="middle" x="75.77" y="-110.5" font-family="Arial" font-size="9.00">Определяет, кто Leader.</text>
+<text xml:space="preserve" text-anchor="middle" x="75.77" y="-99.7" font-family="Arial" font-size="9.00">Обновляется каждые 10 сек.</text>
+<text xml:space="preserve" text-anchor="middle" x="75.77" y="-88.9" font-family="Arial" font-size="9.00">При отказе Leader — удаляется</text>
+<text xml:space="preserve" text-anchor="middle" x="75.77" y="-78.1" font-family="Arial" font-size="9.00">через 30 сек.</text>
+</g>
+<!-- root&#45;&gt;leader -->
+<g id="edge1" class="edge">
+<title>root-&gt;leader</title>
+<path fill="none" stroke="black" d="M301.41,-239.27C301.41,-210.11 301.41,-156 301.41,-156 301.41,-156 163.36,-156 163.36,-156"/>
+<polygon fill="black" stroke="black" points="163.36,-152.5 153.36,-156 163.36,-159.5 163.36,-152.5"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-203.4" font-family="Times,serif" font-size="14.00">Кто главный?</text>
+</g>
+<!-- members -->
+<g id="node3" class="node">
+<title>members</title>
+<polygon fill="#fff3e0" stroke="black" points="267.78,-141.6 187.77,-141.6 187.77,-105.6 273.78,-105.6 273.78,-135.6 267.78,-141.6"/>
+<polyline fill="none" stroke="black" points="267.78,-141.6 267.78,-135.6"/>
+<polyline fill="none" stroke="black" points="273.78,-135.6 267.78,-135.6"/>
+<text xml:space="preserve" text-anchor="middle" x="230.77" y="-126.3" font-family="Arial" font-size="9.00">members/</text>
+<text xml:space="preserve" text-anchor="middle" x="230.77" y="-115.5" font-family="Arial" font-size="9.00">Список всех нод</text>
+</g>
+<!-- root&#45;&gt;members -->
+<g id="edge2" class="edge">
+<title>root-&gt;members</title>
+<path fill="none" stroke="black" d="M305.56,-239.15C305.56,-203.92 305.56,-130 305.56,-130 305.56,-130 285.79,-130 285.79,-130"/>
+<polygon fill="black" stroke="black" points="285.79,-126.5 275.79,-130 285.79,-133.5 285.79,-126.5"/>
+</g>
+<!-- initialize -->
+<g id="node7" class="node">
+<title>initialize</title>
+<polygon fill="#e6f4ea" stroke="black" points="459.83,-170.4 309.72,-170.4 309.72,-76.8 465.83,-76.8 465.83,-164.4 459.83,-170.4"/>
+<polyline fill="none" stroke="black" points="459.83,-170.4 459.83,-164.4"/>
+<polyline fill="none" stroke="black" points="465.83,-164.4 459.83,-164.4"/>
+<text xml:space="preserve" text-anchor="middle" x="387.77" y="-158.3" font-family="Arial" font-size="9.00">initialize</text>
+<text xml:space="preserve" text-anchor="middle" x="387.77" y="-147.5" font-family="Arial" font-size="9.00">Значение: 7649773048994558807</text>
+<text xml:space="preserve" text-anchor="middle" x="387.77" y="-136.7" font-family="Arial" font-size="9.00">(System ID кластера)</text>
+<text xml:space="preserve" text-anchor="middle" x="387.77" y="-115.9" font-family="Arial" font-size="9.00">Создаётся при первом</text>
+<text xml:space="preserve" text-anchor="middle" x="387.77" y="-105.1" font-family="Arial" font-size="9.00">bootstrap. Используется для</text>
+<text xml:space="preserve" text-anchor="middle" x="387.77" y="-94.3" font-family="Arial" font-size="9.00">проверки принадлежности</text>
+<text xml:space="preserve" text-anchor="middle" x="387.77" y="-83.5" font-family="Arial" font-size="9.00">к кластеру.</text>
+</g>
+<!-- root&#45;&gt;initialize -->
+<g id="edge3" class="edge">
+<title>root-&gt;initialize</title>
+<path fill="none" stroke="black" d="M354,-239.08C354,-239.08 354,-182.27 354,-182.27"/>
+<polygon fill="black" stroke="black" points="357.5,-182.27 354,-172.27 350.5,-182.27 357.5,-182.27"/>
+<text xml:space="preserve" text-anchor="middle" x="415.77" y="-211.8" font-family="Times,serif" font-size="14.00">Проверка</text>
+<text xml:space="preserve" text-anchor="middle" x="415.77" y="-195" font-family="Times,serif" font-size="14.00">кластера</text>
+</g>
+<!-- config -->
+<g id="node8" class="node">
+<title>config</title>
+<polygon fill="#e6f4ea" stroke="black" points="617.28,-165 502.26,-165 502.26,-82.2 623.28,-82.2 623.28,-159 617.28,-165"/>
+<polyline fill="none" stroke="black" points="617.28,-165 617.28,-159"/>
+<polyline fill="none" stroke="black" points="623.28,-159 617.28,-159"/>
+<text xml:space="preserve" text-anchor="middle" x="562.77" y="-152.9" font-family="Arial" font-size="9.00">config</text>
+<text xml:space="preserve" text-anchor="middle" x="562.77" y="-142.1" font-family="Arial" font-size="9.00">{ttl: 30, loop_wait: 10,</text>
+<text xml:space="preserve" text-anchor="middle" x="562.77" y="-131.3" font-family="Arial" font-size="9.00"> retry_timeout: 10, ...}</text>
+<text xml:space="preserve" text-anchor="middle" x="562.77" y="-110.5" font-family="Arial" font-size="9.00">Конфигурация кластера.</text>
+<text xml:space="preserve" text-anchor="middle" x="562.77" y="-99.7" font-family="Arial" font-size="9.00">Синхронизируется</text>
+<text xml:space="preserve" text-anchor="middle" x="562.77" y="-88.9" font-family="Arial" font-size="9.00">между всеми нодами.</text>
+</g>
+<!-- root&#45;&gt;config -->
+<g id="edge4" class="edge">
+<title>root-&gt;config</title>
+<path fill="none" stroke="black" d="M398.72,-257C462.3,-257 562.77,-257 562.77,-257 562.77,-257 562.77,-176.96 562.77,-176.96"/>
+<polygon fill="black" stroke="black" points="566.27,-176.96 562.77,-166.96 559.27,-176.96 566.27,-176.96"/>
+<text xml:space="preserve" text-anchor="middle" x="594.27" y="-203.4" font-family="Times,serif" font-size="14.00">Настройки</text>
+</g>
+<!-- member1 -->
+<g id="node4" class="node">
+<title>member1</title>
+<polygon fill="#ffe0b2" stroke="black" points="133.05,-40.4 28.5,-40.4 28.5,0 139.05,0 139.05,-34.4 133.05,-40.4"/>
+<polyline fill="none" stroke="black" points="133.05,-40.4 133.05,-34.4"/>
+<polyline fill="none" stroke="black" points="139.05,-34.4 133.05,-34.4"/>
+<text xml:space="preserve" text-anchor="middle" x="83.77" y="-28.3" font-family="Arial" font-size="9.00">pg-node1</text>
+<text xml:space="preserve" text-anchor="middle" x="83.77" y="-17.5" font-family="Arial" font-size="9.00">{conn_url: postgres://...,</text>
+<text xml:space="preserve" text-anchor="middle" x="83.77" y="-6.7" font-family="Arial" font-size="9.00"> api_url: http://...}</text>
+</g>
+<!-- members&#45;&gt;member1 -->
+<g id="edge5" class="edge">
+<title>members-&gt;member1</title>
+<path fill="none" stroke="black" d="M187.42,-124C174.41,-124 163.52,-124 163.52,-124 163.52,-124 163.52,-20 163.52,-20 163.52,-20 150.67,-20 150.67,-20"/>
+<polygon fill="black" stroke="black" points="150.67,-16.5 140.67,-20 150.67,-23.5 150.67,-16.5"/>
+</g>
+<!-- member2 -->
+<g id="node5" class="node">
+<title>member2</title>
+<polygon fill="#ffe0b2" stroke="black" points="280.05,-40.4 175.5,-40.4 175.5,0 286.05,0 286.05,-34.4 280.05,-40.4"/>
+<polyline fill="none" stroke="black" points="280.05,-40.4 280.05,-34.4"/>
+<polyline fill="none" stroke="black" points="286.05,-34.4 280.05,-34.4"/>
+<text xml:space="preserve" text-anchor="middle" x="230.77" y="-28.3" font-family="Arial" font-size="9.00">pg-node2</text>
+<text xml:space="preserve" text-anchor="middle" x="230.77" y="-17.5" font-family="Arial" font-size="9.00">{conn_url: postgres://...,</text>
+<text xml:space="preserve" text-anchor="middle" x="230.77" y="-6.7" font-family="Arial" font-size="9.00"> api_url: http://...}</text>
+</g>
+<!-- members&#45;&gt;member2 -->
+<g id="edge6" class="edge">
+<title>members-&gt;member2</title>
+<path fill="none" stroke="black" d="M230.77,-105.11C230.77,-105.11 230.77,-52.17 230.77,-52.17"/>
+<polygon fill="black" stroke="black" points="234.27,-52.17 230.77,-42.17 227.27,-52.17 234.27,-52.17"/>
+</g>
+<!-- member3 -->
+<g id="node6" class="node">
+<title>member3</title>
+<polygon fill="#ffe0b2" stroke="black" points="427.05,-40.4 322.5,-40.4 322.5,0 433.05,0 433.05,-34.4 427.05,-40.4"/>
+<polyline fill="none" stroke="black" points="427.05,-40.4 427.05,-34.4"/>
+<polyline fill="none" stroke="black" points="433.05,-34.4 427.05,-34.4"/>
+<text xml:space="preserve" text-anchor="middle" x="377.77" y="-28.3" font-family="Arial" font-size="9.00">pg-node3</text>
+<text xml:space="preserve" text-anchor="middle" x="377.77" y="-17.5" font-family="Arial" font-size="9.00">{conn_url: postgres://...,</text>
+<text xml:space="preserve" text-anchor="middle" x="377.77" y="-6.7" font-family="Arial" font-size="9.00"> api_url: http://...}</text>
+</g>
+<!-- members&#45;&gt;member3 -->
+<g id="edge7" class="edge">
+<title>members-&gt;member3</title>
+<path fill="none" stroke="black" d="M274.04,-118C283.96,-118 291.65,-118 291.65,-118 291.65,-118 291.65,-20 291.65,-20 291.65,-20 310.74,-20 310.74,-20"/>
+<polygon fill="black" stroke="black" points="310.74,-23.5 320.74,-20 310.74,-16.5 310.74,-23.5"/>
+</g>
+</g>
+</svg>

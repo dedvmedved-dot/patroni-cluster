@@ -1,0 +1,114 @@
+<svg width="522pt" height="528pt" viewBox="0.00 0.00 522.00 528.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 523.6)">
+<title>EtcdCluster</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-523.6 518,-523.6 518,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="257" y="-497.6" font-family="Arial" font-size="20.00">Кластер etcd (сервис-дискавери)</text>
+<g id="clust1" class="cluster">
+<title>cluster_etcd_nodes</title>
+<polygon fill="#fff3e0" stroke="black" points="8,-200 8,-479.6 445,-479.6 445,-200 8,-200"/>
+<text xml:space="preserve" text-anchor="middle" x="226.5" y="-463" font-family="Arial" font-size="14.00">etcd Cluster (Raft)</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_data</title>
+<polygon fill="#e6f4ea" stroke="black" points="184,-8 184,-161.2 408,-161.2 408,-8 184,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-145.5" font-family="Arial" font-size="13.00">Данные кластера Patroni в etcd</text>
+</g>
+<!-- etcd1 -->
+<g id="node1" class="node">
+<title>etcd1</title>
+<polygon fill="#ffe0b2" stroke="black" points="342.37,-446.8 231.63,-446.8 231.63,-359.6 342.37,-359.6 342.37,-446.8"/>
+<text xml:space="preserve" text-anchor="middle" x="287" y="-432.9" font-family="Arial" font-size="11.00">etcd-node1</text>
+<text xml:space="preserve" text-anchor="middle" x="287" y="-419.7" font-family="Arial" font-size="11.00">.122.51:2379</text>
+<text xml:space="preserve" text-anchor="middle" x="287" y="-406.5" font-family="Arial" font-size="11.00">Raft Leader</text>
+<text xml:space="preserve" text-anchor="middle" x="287" y="-393.3" font-family="Arial" font-size="11.00">Принимает запись</text>
+<text xml:space="preserve" text-anchor="middle" x="287" y="-380.1" font-family="Arial" font-size="11.00">Реплицирует на</text>
+<text xml:space="preserve" text-anchor="middle" x="287" y="-366.9" font-family="Arial" font-size="11.00">follower-ов</text>
+</g>
+<!-- etcd2 -->
+<g id="node2" class="node">
+<title>etcd2</title>
+<polygon fill="#ffe0b2" stroke="black" points="177.95,-282 58.05,-282 58.05,-208 177.95,-208 177.95,-282"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-268.1" font-family="Arial" font-size="11.00">etcd-node2</text>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-254.9" font-family="Arial" font-size="11.00">.122.52:2379</text>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-241.7" font-family="Arial" font-size="11.00">Raft Follower</text>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-228.5" font-family="Arial" font-size="11.00">Принимает чтение</text>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-215.3" font-family="Arial" font-size="11.00">Голосует за лидера</text>
+</g>
+<!-- etcd1&#45;&gt;etcd2 -->
+<g id="edge1" class="edge">
+<title>etcd1-&gt;etcd2</title>
+<path fill="none" stroke="#fb8c00" stroke-width="2" d="M231.51,-381C189.15,-381 137.98,-381 137.98,-381 137.98,-381 137.98,-295.19 137.98,-295.19"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="141.48,-295.19 137.98,-285.19 134.48,-295.19 141.48,-295.19"/>
+<text xml:space="preserve" text-anchor="middle" x="103.93" y="-325" font-family="Times,serif" font-size="14.00">Raft log</text>
+<text xml:space="preserve" text-anchor="middle" x="103.93" y="-308.2" font-family="Times,serif" font-size="14.00">replication</text>
+</g>
+<!-- etcd3 -->
+<g id="node3" class="node">
+<title>etcd3</title>
+<polygon fill="#ffe0b2" stroke="black" points="355.95,-282 236.05,-282 236.05,-208 355.95,-208 355.95,-282"/>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-268.1" font-family="Arial" font-size="11.00">etcd-node3</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-254.9" font-family="Arial" font-size="11.00">.122.53:2379</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-241.7" font-family="Arial" font-size="11.00">Raft Follower</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-228.5" font-family="Arial" font-size="11.00">Принимает чтение</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-215.3" font-family="Arial" font-size="11.00">Голосует за лидера</text>
+</g>
+<!-- etcd1&#45;&gt;etcd3 -->
+<g id="edge2" class="edge">
+<title>etcd1-&gt;etcd3</title>
+<path fill="none" stroke="#fb8c00" stroke-width="2" d="M306.93,-359.13C306.93,-359.13 306.93,-295.43 306.93,-295.43"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" stroke-width="2" points="310.43,-295.43 306.93,-285.43 303.43,-295.43 310.43,-295.43"/>
+<text xml:space="preserve" text-anchor="middle" x="316.93" y="-325" font-family="Times,serif" font-size="14.00">Raft log</text>
+<text xml:space="preserve" text-anchor="middle" x="316.93" y="-308.2" font-family="Times,serif" font-size="14.00">replication</text>
+</g>
+<!-- data -->
+<g id="node4" class="node">
+<title>data</title>
+<polygon fill="#c8e6c9" stroke="black" points="394.02,-129.6 191.98,-129.6 191.98,-16 400.02,-16 400.02,-123.6 394.02,-129.6"/>
+<polyline fill="none" stroke="black" points="394.02,-129.6 394.02,-123.6"/>
+<polyline fill="none" stroke="black" points="400.02,-123.6 394.02,-123.6"/>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-115.7" font-family="Arial" font-size="11.00">/db/postgres-cluster/</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-102.5" font-family="Arial" font-size="11.00">├── leader: pg-node1</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-89.3" font-family="Arial" font-size="11.00">├── members/</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-76.1" font-family="Arial" font-size="11.00">│   ├── pg-node1: {conn_url, api_url}</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-62.9" font-family="Arial" font-size="11.00">│   ├── pg-node2: {conn_url, api_url}</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-49.7" font-family="Arial" font-size="11.00">│   └── pg-node3: {conn_url, api_url}</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-36.5" font-family="Arial" font-size="11.00">├── initialize: 7649773048994558807</text>
+<text xml:space="preserve" text-anchor="middle" x="296" y="-23.3" font-family="Arial" font-size="11.00">└── config: {ttl, loop_wait, ...}</text>
+</g>
+<!-- etcd1&#45;&gt;data -->
+<g id="edge5" class="edge">
+<title>etcd1-&gt;data</title>
+<path fill="none" stroke="#34a853" d="M231.31,-425C223.69,-425 218.41,-425 218.41,-425 218.41,-425 218.41,-141.29 218.41,-141.29"/>
+<polygon fill="#34a853" stroke="#34a853" points="221.91,-141.29 218.41,-131.29 214.91,-141.29 221.91,-141.29"/>
+<text xml:space="preserve" text-anchor="middle" x="493" y="-240.8" font-family="Times,serif" font-size="14.00">хранит</text>
+</g>
+<!-- etcd2&#45;&gt;etcd1 -->
+<g id="edge3" class="edge">
+<title>etcd2-&gt;etcd1</title>
+<path fill="none" stroke="#fb8c00" d="M98.02,-282.44C98.02,-329.17 98.02,-403 98.02,-403 98.02,-403 219.81,-403 219.81,-403"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" points="219.81,-406.5 229.81,-403 219.81,-399.5 219.81,-406.5"/>
+<text xml:space="preserve" text-anchor="middle" x="210.61" y="-316.6" font-family="Times,serif" font-size="14.00">Vote</text>
+</g>
+<!-- etcd2&#45;&gt;data -->
+<g id="edge6" class="edge">
+<title>etcd2-&gt;data</title>
+<path fill="none" stroke="#34a853" stroke-dasharray="5,2" d="M178.09,-245C193.19,-245 205.2,-245 205.2,-245 205.2,-245 205.2,-141.18 205.2,-141.18"/>
+<polygon fill="#34a853" stroke="#34a853" points="208.7,-141.18 205.2,-131.18 201.7,-141.18 208.7,-141.18"/>
+<text xml:space="preserve" text-anchor="middle" x="175.5" y="-173.4" font-family="Times,serif" font-size="14.00">реплика</text>
+</g>
+<!-- etcd3&#45;&gt;etcd1 -->
+<g id="edge4" class="edge">
+<title>etcd3-&gt;etcd1</title>
+<path fill="none" stroke="#fb8c00" d="M271.49,-282.49C271.49,-282.49 271.49,-347.73 271.49,-347.73"/>
+<polygon fill="#fb8c00" stroke="#fb8c00" points="267.99,-347.73 271.49,-357.73 274.99,-347.73 267.99,-347.73"/>
+<text xml:space="preserve" text-anchor="middle" x="423.61" y="-316.6" font-family="Times,serif" font-size="14.00">Vote</text>
+</g>
+<!-- etcd3&#45;&gt;data -->
+<g id="edge7" class="edge">
+<title>etcd3-&gt;data</title>
+<path fill="none" stroke="#34a853" stroke-dasharray="5,2" d="M296,-207.64C296,-207.64 296,-141.6 296,-141.6"/>
+<polygon fill="#34a853" stroke="#34a853" points="299.5,-141.6 296,-131.6 292.5,-141.6 299.5,-141.6"/>
+<text xml:space="preserve" text-anchor="middle" x="320.5" y="-173.4" font-family="Times,serif" font-size="14.00">реплика</text>
+</g>
+</g>
+</svg>

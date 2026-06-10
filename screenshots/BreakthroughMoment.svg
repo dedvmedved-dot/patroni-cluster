@@ -1,0 +1,98 @@
+<svg width="359pt" height="846pt" viewBox="0.00 0.00 359.00 846.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 841.6)">
+<title>BreakthroughMoment</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-841.6 355.07,-841.6 355.07,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-817.4" font-family="Arial" font-size="18.00">Момент обнаружения корневой причины</text>
+<!-- step1 -->
+<g id="node1" class="node">
+<title>step1</title>
+<polygon fill="#fff3e0" stroke="black" points="251.31,-808 99.75,-808 99.75,-704 251.31,-704 251.31,-808"/>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-795" font-family="Arial" font-size="10.00">Шаг 1:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-783" font-family="Arial" font-size="10.00">Запустили Patroni вручную</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-771" font-family="Arial" font-size="10.00">(не через systemd)</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-759" font-family="Arial" font-size="10.00">sudo -u postgres patroni ...</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-735" font-family="Arial" font-size="10.00">Увидели полный вывод:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-723" font-family="Arial" font-size="10.00">'Lock owner: None'</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-711" font-family="Arial" font-size="10.00">'waiting for leader to bootstrap'</text>
+</g>
+<!-- step2 -->
+<g id="node2" class="node">
+<title>step2</title>
+<polygon fill="#fff3e0" stroke="black" points="247.17,-668 103.9,-668 103.9,-516 247.17,-516 247.17,-668"/>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-655" font-family="Arial" font-size="10.00">Шаг 2:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-643" font-family="Arial" font-size="10.00">Проверили, что python-etcd</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-631" font-family="Arial" font-size="10.00">может создавать lock</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-607" font-family="Arial" font-size="10.00">python3 скрипт:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-595" font-family="Arial" font-size="10.00">c.write('/db/test-lock',</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-583" font-family="Arial" font-size="10.00">  'pg-node1',</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-571" font-family="Arial" font-size="10.00">  prevExist=False, ttl=30)</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-559" font-family="Arial" font-size="10.00">→ 'SUCCESS: Lock created'</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-535" font-family="Arial" font-size="10.00">Значит проблема НЕ в etcd</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-523" font-family="Arial" font-size="10.00">и НЕ в python-etcd</text>
+</g>
+<!-- step1&#45;&gt;step2 -->
+<g id="edge1" class="edge">
+<title>step1-&gt;step2</title>
+<path fill="none" stroke="black" d="M175.53,-703.66C175.53,-703.66 175.53,-679.86 175.53,-679.86"/>
+<polygon fill="black" stroke="black" points="179.03,-679.86 175.53,-669.86 172.03,-679.86 179.03,-679.86"/>
+</g>
+<!-- step3 -->
+<g id="node3" class="node">
+<title>step3</title>
+<polygon fill="#ffe0b2" stroke="black" points="249.65,-480 101.41,-480 101.41,-316 249.65,-316 249.65,-480"/>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-467" font-family="Arial" font-size="10.00">Шаг 3:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-455" font-family="Arial" font-size="10.00">Проверили, какой DCS</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-443" font-family="Arial" font-size="10.00">использует Patroni</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-419" font-family="Arial" font-size="10.00">ls /usr/local/lib/.../patroni/dcs/</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-407" font-family="Arial" font-size="10.00">→ etcd.py</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-395" font-family="Arial" font-size="10.00">→ etcd3.py  ← ВОТ ОНО!</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-383" font-family="Arial" font-size="10.00">→ consul.py</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-371" font-family="Arial" font-size="10.00">→ zookeeper.py</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-347" font-family="Arial" font-size="10.00">head -30 etcd3.py</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-335" font-family="Arial" font-size="10.00">→ import etcd (python-etcd)</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-323" font-family="Arial" font-size="10.00">→ встроенный HTTP-клиент</text>
+</g>
+<!-- step2&#45;&gt;step3 -->
+<g id="edge2" class="edge">
+<title>step2-&gt;step3</title>
+<path fill="none" stroke="black" d="M175.53,-515.6C175.53,-515.6 175.53,-491.92 175.53,-491.92"/>
+<polygon fill="black" stroke="black" points="179.03,-491.92 175.53,-481.92 172.03,-491.92 179.03,-491.92"/>
+</g>
+<!-- step4 -->
+<g id="node4" class="node">
+<title>step4</title>
+<polygon fill="#ffcdd2" stroke="black" points="259.42,-280 91.64,-280 91.64,-152 259.42,-152 259.42,-280"/>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-267" font-family="Arial" font-size="10.00">Шаг 4:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-255" font-family="Arial" font-size="10.00">Проверили конфиг</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-231" font-family="Arial" font-size="10.00">cat /etc/patroni/patroni.yml</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-219" font-family="Arial" font-size="10.00">→ etcd:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-207" font-family="Arial" font-size="10.00">→   host: 192.168.122.51:2379</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-183" font-family="Arial" font-size="10.00">А должно быть:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-171" font-family="Arial" font-size="10.00">→ etcd3:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-159" font-family="Arial" font-size="10.00">→   hosts: 192.168.122.51:2379,...</text>
+</g>
+<!-- step3&#45;&gt;step4 -->
+<g id="edge3" class="edge">
+<title>step3-&gt;step4</title>
+<path fill="none" stroke="black" d="M175.53,-315.52C175.53,-315.52 175.53,-291.98 175.53,-291.98"/>
+<polygon fill="black" stroke="black" points="179.03,-291.98 175.53,-281.98 172.03,-291.98 179.03,-291.98"/>
+</g>
+<!-- step5 -->
+<g id="node5" class="node">
+<title>step5</title>
+<polygon fill="#c8e6c9" stroke="black" stroke-width="2" points="243.77,-116 107.3,-116 107.3,0 243.77,0 243.77,-116"/>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-103" font-family="Arial" font-size="10.00">Шаг 5:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-91" font-family="Arial" font-size="10.00">Заменили etcd: на etcd3:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-67" font-family="Arial" font-size="10.00">sed -i 's/^etcd:/etcd3:/'</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-43" font-family="Arial" font-size="10.00">Перезапустили Patroni</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-19" font-family="Arial" font-size="10.00">Результат:</text>
+<text xml:space="preserve" text-anchor="middle" x="175.53" y="-7" font-family="Arial" font-size="10.00">pg-node1: Leader | running</text>
+</g>
+<!-- step4&#45;&gt;step5 -->
+<g id="edge4" class="edge">
+<title>step4-&gt;step5</title>
+<path fill="none" stroke="black" d="M175.53,-151.74C175.53,-151.74 175.53,-128.37 175.53,-128.37"/>
+<polygon fill="black" stroke="black" points="179.03,-128.37 175.53,-118.37 172.03,-128.38 179.03,-128.37"/>
+</g>
+</g>
+</svg>

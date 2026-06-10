@@ -1,0 +1,19 @@
+---
+- name: Установка HAProxy
+  apt:
+    name:
+      - haproxy
+    state: present
+    update_cache: yes
+
+- name: Настройка HAProxy
+  template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+  notify: restart haproxy
+
+- name: Запуск HAProxy
+  systemd:
+    name: haproxy
+    state: started
+    enabled: yes

@@ -1,0 +1,9 @@
+ETCD_NAME={{ inventory_hostname }}
+ETCD_DATA_DIR="/var/lib/etcd"
+ETCD_LISTEN_PEER_URLS="http://{{ ansible_host }}:2380"
+ETCD_LISTEN_CLIENT_URLS="http://0.0.0.0:2379"
+ETCD_INITIAL_ADVERTISE_PEER_URLS="http://{{ ansible_host }}:2380"
+ETCD_ADVERTISE_CLIENT_URLS="http://{{ ansible_host }}:2379"
+ETCD_INITIAL_CLUSTER="etcd-node1=http://192.168.122.51:2380,etcd-node2=http://192.168.122.52:2380,etcd-node3=http://192.168.122.53:2380"
+ETCD_INITIAL_CLUSTER_TOKEN="patroni-cluster"
+ETCD_INITIAL_CLUSTER_STATE="new"

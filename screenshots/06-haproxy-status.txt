@@ -1,0 +1,9 @@
+sk@skhome01:~/patroni-cluster$ ssh ubuntu@192.168.122.50 systemctl status haproxy --no-pager | head -8
+● haproxy.service - HAProxy Load Balancer
+     Loaded: loaded (/lib/systemd/system/haproxy.service; enabled; vendor preset: enabled)
+     Active: active (running) since Wed 2026-06-10 12:42:44 UTC; 2h 4min ago
+       Docs: man:haproxy(1)
+             file:/usr/share/doc/haproxy/configuration.txt.gz
+    Process: 1743 ExecStartPre=/usr/sbin/haproxy -Ws -f $CONFIG -c -q $EXTRAOPTS (code=exited, status=0/SUCCESS)
+   Main PID: 1745 (haproxy)
+      Tasks: 2 (limit: 1099)

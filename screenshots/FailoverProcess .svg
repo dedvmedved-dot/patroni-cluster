@@ -1,0 +1,118 @@
+<svg width="449pt" height="855pt" viewBox="0.00 0.00 449.00 855.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 850.6)">
+<title>FailoverProcess</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-850.6 444.55,-850.6 444.55,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-824.6" font-family="Arial" font-size="20.00">Процесс автоматического фейловера Patroni</text>
+<!-- normal -->
+<g id="node1" class="node">
+<title>normal</title>
+<polygon fill="#c8e6c9" stroke="black" points="309.98,-814.6 130.57,-814.6 130.57,-734.6 309.98,-734.6 309.98,-814.6"/>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-801.6" font-family="Arial" font-size="10.00">НОРМАЛЬНЫЙ РЕЖИМ</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-789.6" font-family="Arial" font-size="10.00">pg-node1: Leader</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-777.6" font-family="Arial" font-size="10.00">pg-node2: Replica</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-765.6" font-family="Arial" font-size="10.00">pg-node3: Replica</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-753.6" font-family="Arial" font-size="10.00">Все пишут в etcd</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-741.6" font-family="Arial" font-size="10.00">heartbeat каждые loop_wait (10 сек)</text>
+</g>
+<!-- failure -->
+<g id="node2" class="node">
+<title>failure</title>
+<polygon fill="#ffcdd2" stroke="black" points="276.9,-657 163.65,-657 163.65,-601 276.9,-601 276.9,-657"/>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-644" font-family="Arial" font-size="10.00">ОТКАЗ LEADER</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-632" font-family="Arial" font-size="10.00">pg-node1 ✗ упал</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-620" font-family="Arial" font-size="10.00">Перестал обновлять</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-608" font-family="Arial" font-size="10.00">lock в etcd</text>
+</g>
+<!-- normal&#45;&gt;failure -->
+<g id="edge1" class="edge">
+<title>normal-&gt;failure</title>
+<path fill="none" stroke="black" d="M220.28,-734.43C220.28,-734.43 220.28,-668.57 220.28,-668.57"/>
+<polygon fill="black" stroke="black" points="223.78,-668.57 220.28,-658.57 216.78,-668.57 223.78,-668.57"/>
+<text xml:space="preserve" text-anchor="middle" x="256.63" y="-700" font-family="Times,serif" font-size="14.00">virsh destroy</text>
+<text xml:space="preserve" text-anchor="middle" x="256.63" y="-683.2" font-family="Times,serif" font-size="14.00">pg-node1</text>
+</g>
+<!-- detect -->
+<g id="node3" class="node">
+<title>detect</title>
+<polygon fill="#fff3e0" stroke="black" points="287.18,-556 153.37,-556 153.37,-488 287.18,-488 287.18,-556"/>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-543" font-family="Arial" font-size="10.00">ОБНАРУЖЕНИЕ</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-531" font-family="Arial" font-size="10.00">etcd: TTL ключа leader</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-519" font-family="Arial" font-size="10.00">истекает через 30 сек</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-507" font-family="Arial" font-size="10.00">Patroni на pg-node2</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-495" font-family="Arial" font-size="10.00">видит, что lock свободен</text>
+</g>
+<!-- failure&#45;&gt;detect -->
+<g id="edge2" class="edge">
+<title>failure-&gt;detect</title>
+<path fill="none" stroke="black" d="M220.28,-600.61C220.28,-600.61 220.28,-567.76 220.28,-567.76"/>
+<polygon fill="black" stroke="black" points="223.78,-567.76 220.28,-557.76 216.78,-567.76 223.78,-567.76"/>
+</g>
+<!-- election -->
+<g id="node4" class="node">
+<title>election</title>
+<polygon fill="#fff3e0" stroke="black" points="278.57,-443 161.98,-443 161.98,-363 278.57,-363 278.57,-443"/>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-430" font-family="Arial" font-size="10.00">ВЫБОРЫ</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-418" font-family="Arial" font-size="10.00">pg-node2 пытается</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-406" font-family="Arial" font-size="10.00">захватить lock в etcd</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-394" font-family="Arial" font-size="10.00">(compare-and-swap)</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-382" font-family="Arial" font-size="10.00">Создаёт новый ключ</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-370" font-family="Arial" font-size="10.00">leader = pg-node2</text>
+</g>
+<!-- detect&#45;&gt;election -->
+<g id="edge3" class="edge">
+<title>detect-&gt;election</title>
+<path fill="none" stroke="black" d="M220.28,-487.58C220.28,-487.58 220.28,-454.74 220.28,-454.74"/>
+<polygon fill="black" stroke="black" points="223.78,-454.74 220.28,-444.74 216.78,-454.74 223.78,-454.74"/>
+</g>
+<!-- promote -->
+<g id="node5" class="node">
+<title>promote</title>
+<polygon fill="#e6f4ea" stroke="black" points="279.12,-318 161.43,-318 161.43,-238 279.12,-238 279.12,-318"/>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-305" font-family="Arial" font-size="10.00">ПОВЫШЕНИЕ</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-293" font-family="Arial" font-size="10.00">pg-node2 выполняет</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-281" font-family="Arial" font-size="10.00">pg_ctl promote</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-269" font-family="Arial" font-size="10.00">Становится Leader</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-257" font-family="Arial" font-size="10.00">Увеличивает Timeline</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-245" font-family="Arial" font-size="10.00">TL: 1 → 2</text>
+</g>
+<!-- election&#45;&gt;promote -->
+<g id="edge4" class="edge">
+<title>election-&gt;promote</title>
+<path fill="none" stroke="black" d="M220.28,-362.76C220.28,-362.76 220.28,-329.68 220.28,-329.68"/>
+<polygon fill="black" stroke="black" points="223.78,-329.68 220.28,-319.68 216.78,-329.68 223.78,-329.68"/>
+</g>
+<!-- reconnect -->
+<g id="node6" class="node">
+<title>reconnect</title>
+<polygon fill="#e6f4ea" stroke="black" points="295.25,-193 145.3,-193 145.3,-125 295.25,-125 295.25,-193"/>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-180" font-family="Arial" font-size="10.00">ВОССТАНОВЛЕНИЕ</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-168" font-family="Arial" font-size="10.00">pg-node3 переподключается</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-156" font-family="Arial" font-size="10.00">к новому Leader</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-144" font-family="Arial" font-size="10.00">Начинает репликацию</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-132" font-family="Arial" font-size="10.00">с новой позиции</text>
+</g>
+<!-- promote&#45;&gt;reconnect -->
+<g id="edge5" class="edge">
+<title>promote-&gt;reconnect</title>
+<path fill="none" stroke="black" d="M220.28,-237.71C220.28,-237.71 220.28,-204.8 220.28,-204.8"/>
+<polygon fill="black" stroke="black" points="223.78,-204.8 220.28,-194.8 216.78,-204.8 223.78,-204.8"/>
+</g>
+<!-- healed -->
+<g id="node7" class="node">
+<title>healed</title>
+<polygon fill="#c8e6c9" stroke="black" points="286.62,-80 153.93,-80 153.93,0 286.62,0 286.62,-80"/>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-67" font-family="Arial" font-size="10.00">НОВЫЙ НОРМАЛЬНЫЙ РЕЖИМ</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-55" font-family="Arial" font-size="10.00">pg-node1: выключен</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-43" font-family="Arial" font-size="10.00">pg-node2: Leader (TL=2)</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-31" font-family="Arial" font-size="10.00">pg-node3: Replica</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-19" font-family="Arial" font-size="10.00">pg-node1 догонит</text>
+<text xml:space="preserve" text-anchor="middle" x="220.28" y="-7" font-family="Arial" font-size="10.00">через pg_rewind</text>
+</g>
+<!-- reconnect&#45;&gt;healed -->
+<g id="edge6" class="edge">
+<title>reconnect-&gt;healed</title>
+<path fill="none" stroke="black" d="M220.28,-124.58C220.28,-124.58 220.28,-91.74 220.28,-91.74"/>
+<polygon fill="black" stroke="black" points="223.78,-91.74 220.28,-81.74 216.78,-91.74 223.78,-91.74"/>
+</g>
+</g>
+</svg>

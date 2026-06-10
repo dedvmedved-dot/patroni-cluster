@@ -1,0 +1,124 @@
+<svg width="486pt" height="420pt" viewBox="0.00 0.00 486.00 420.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 415.7)">
+<title>DCS_Role</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-415.7 482,-415.7 482,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="239" y="-391.5" font-family="Arial" font-size="18.00">Роль Distributed Configuration Store в Patroni</text>
+<g id="clust1" class="cluster">
+<title>cluster_without_dcs</title>
+<polygon fill="#ffebee" stroke="#ea4335" points="9,-279.7 9,-374.1 470,-374.1 470,-279.7 9,-279.7"/>
+<text xml:space="preserve" text-anchor="middle" x="239.5" y="-359.3" font-family="Arial" font-size="12.00">Без DCS (единоличный PostgreSQL)</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_with_dcs</title>
+<polygon fill="#e6f4ea" stroke="#34a853" points="8,-8 8,-244.9 456,-244.9 456,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="232" y="-230.1" font-family="Arial" font-size="12.00">С DCS (etcd/Consul/ZooKeeper)</text>
+</g>
+<!-- problem1 -->
+<g id="node1" class="node">
+<title>problem1</title>
+<polygon fill="#ef9a9a" stroke="black" points="144.57,-343.7 17.43,-343.7 17.43,-287.7 144.57,-287.7 144.57,-343.7"/>
+<text xml:space="preserve" text-anchor="middle" x="81" y="-330.7" font-family="Arial" font-size="10.00">Проблема 1:</text>
+<text xml:space="preserve" text-anchor="middle" x="81" y="-318.7" font-family="Arial" font-size="10.00">Кто Leader?</text>
+<text xml:space="preserve" text-anchor="middle" x="81" y="-306.7" font-family="Arial" font-size="10.00">Нет единого источника</text>
+<text xml:space="preserve" text-anchor="middle" x="81" y="-294.7" font-family="Arial" font-size="10.00">истины</text>
+</g>
+<!-- dcs -->
+<g id="node4" class="node">
+<title>dcs</title>
+<path fill="#a5d6a7" stroke="black" d="M310.34,-206C310.34,-210.69 280.61,-214.5 244,-214.5 207.39,-214.5 177.66,-210.69 177.66,-206 177.66,-206 177.66,-129.5 177.66,-129.5 177.66,-124.81 207.39,-121 244,-121 280.61,-121 310.34,-124.81 310.34,-129.5 310.34,-129.5 310.34,-206 310.34,-206"/>
+<path fill="none" stroke="black" d="M310.34,-206C310.34,-201.31 280.61,-197.5 244,-197.5 207.39,-197.5 177.66,-201.31 177.66,-206"/>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-188.75" font-family="Arial" font-size="10.00">DCS (etcd)</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-176.75" font-family="Arial" font-size="10.00">Единый источник истины</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-164.75" font-family="Arial" font-size="10.00">Распределённый</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-152.75" font-family="Arial" font-size="10.00">консенсус (Raft)</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-140.75" font-family="Arial" font-size="10.00">Key-Value хранилище</text>
+</g>
+<!-- problem1&#45;&gt;dcs -->
+<g id="edge1" class="edge">
+<title>problem1-&gt;dcs</title>
+<path fill="none" stroke="black" d="M144.8,-316C166.78,-316 185.99,-316 185.99,-316 185.99,-316 185.99,-223.74 185.99,-223.74"/>
+<polygon fill="black" stroke="black" points="189.49,-223.74 185.99,-213.74 182.49,-223.74 189.49,-223.74"/>
+<text xml:space="preserve" text-anchor="middle" x="135" y="-257.1" font-family="Times,serif" font-size="14.00">решает</text>
+</g>
+<!-- problem2 -->
+<g id="node2" class="node">
+<title>problem2</title>
+<polygon fill="#ef9a9a" stroke="black" points="293.67,-343.7 194.33,-343.7 194.33,-287.7 293.67,-287.7 293.67,-343.7"/>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-330.7" font-family="Arial" font-size="10.00">Проблема 2:</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-318.7" font-family="Arial" font-size="10.00">Split-brain</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-306.7" font-family="Arial" font-size="10.00">Две ноды считают</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-294.7" font-family="Arial" font-size="10.00">себя лидером</text>
+</g>
+<!-- problem2&#45;&gt;dcs -->
+<g id="edge2" class="edge">
+<title>problem2-&gt;dcs</title>
+<path fill="none" stroke="black" d="M244,-287.52C244,-287.52 244,-226.25 244,-226.25"/>
+<polygon fill="black" stroke="black" points="247.5,-226.25 244,-216.25 240.5,-226.25 247.5,-226.25"/>
+<text xml:space="preserve" text-anchor="middle" x="265" y="-257.1" font-family="Times,serif" font-size="14.00">решает</text>
+</g>
+<!-- problem3 -->
+<g id="node3" class="node">
+<title>problem3</title>
+<polygon fill="#ef9a9a" stroke="black" points="462.4,-343.7 343.6,-343.7 343.6,-287.7 462.4,-287.7 462.4,-343.7"/>
+<text xml:space="preserve" text-anchor="middle" x="403" y="-330.7" font-family="Arial" font-size="10.00">Проблема 3:</text>
+<text xml:space="preserve" text-anchor="middle" x="403" y="-318.7" font-family="Arial" font-size="10.00">Ручной фейловер</text>
+<text xml:space="preserve" text-anchor="middle" x="403" y="-306.7" font-family="Arial" font-size="10.00">DBA должен вручную</text>
+<text xml:space="preserve" text-anchor="middle" x="403" y="-294.7" font-family="Arial" font-size="10.00">переключить мастера</text>
+</g>
+<!-- problem3&#45;&gt;dcs -->
+<g id="edge3" class="edge">
+<title>problem3-&gt;dcs</title>
+<path fill="none" stroke="black" d="M343.38,-316C321.51,-316 302.01,-316 302.01,-316 302.01,-316 302.01,-223.74 302.01,-223.74"/>
+<polygon fill="black" stroke="black" points="305.51,-223.74 302.01,-213.74 298.51,-223.74 305.51,-223.74"/>
+<text xml:space="preserve" text-anchor="middle" x="393" y="-257.1" font-family="Times,serif" font-size="14.00">решает</text>
+</g>
+<!-- solution1 -->
+<g id="node5" class="node">
+<title>solution1</title>
+<polygon fill="#c8e6c9" stroke="black" points="137.79,-84 16.21,-84 16.21,-16 137.79,-16 137.79,-84"/>
+<text xml:space="preserve" text-anchor="middle" x="77" y="-71" font-family="Arial" font-size="10.00">Решение 1:</text>
+<text xml:space="preserve" text-anchor="middle" x="77" y="-59" font-family="Arial" font-size="10.00">Leader key в DCS</text>
+<text xml:space="preserve" text-anchor="middle" x="77" y="-47" font-family="Arial" font-size="10.00">с TTL (30 сек)</text>
+<text xml:space="preserve" text-anchor="middle" x="77" y="-35" font-family="Arial" font-size="10.00">Кто владеет ключом —</text>
+<text xml:space="preserve" text-anchor="middle" x="77" y="-23" font-family="Arial" font-size="10.00">тот и Leader</text>
+</g>
+<!-- dcs&#45;&gt;solution1 -->
+<g id="edge4" class="edge">
+<title>dcs-&gt;solution1</title>
+<path fill="none" stroke="black" d="M182.52,-123.9C182.52,-90.43 182.52,-50 182.52,-50 182.52,-50 149.59,-50 149.59,-50"/>
+<polygon fill="black" stroke="black" points="149.59,-46.5 139.59,-50 149.59,-53.5 149.59,-46.5"/>
+</g>
+<!-- solution2 -->
+<g id="node6" class="node">
+<title>solution2</title>
+<polygon fill="#c8e6c9" stroke="black" points="300.62,-84 187.38,-84 187.38,-16 300.62,-16 300.62,-84"/>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-71" font-family="Arial" font-size="10.00">Решение 2:</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-59" font-family="Arial" font-size="10.00">Compare-and-Swap</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-47" font-family="Arial" font-size="10.00">Атомарная операция</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-35" font-family="Arial" font-size="10.00">Только одна нода</text>
+<text xml:space="preserve" text-anchor="middle" x="244" y="-23" font-family="Arial" font-size="10.00">может создать ключ</text>
+</g>
+<!-- dcs&#45;&gt;solution2 -->
+<g id="edge5" class="edge">
+<title>dcs-&gt;solution2</title>
+<path fill="none" stroke="black" d="M244,-120.54C244,-120.54 244,-95.69 244,-95.69"/>
+<polygon fill="black" stroke="black" points="247.5,-95.69 244,-85.69 240.5,-95.69 247.5,-95.69"/>
+</g>
+<!-- solution3 -->
+<g id="node7" class="node">
+<title>solution3</title>
+<polygon fill="#c8e6c9" stroke="black" points="447.84,-84 350.16,-84 350.16,-16 447.84,-16 447.84,-84"/>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-71" font-family="Arial" font-size="10.00">Решение 3:</text>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-59" font-family="Arial" font-size="10.00">Авто-фейловер</text>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-47" font-family="Arial" font-size="10.00">TTL истекает →</text>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-35" font-family="Arial" font-size="10.00">другая нода</text>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-23" font-family="Arial" font-size="10.00">захватывает lock</text>
+</g>
+<!-- dcs&#45;&gt;solution3 -->
+<g id="edge6" class="edge">
+<title>dcs-&gt;solution3</title>
+<path fill="none" stroke="black" d="M305.48,-123.9C305.48,-90.43 305.48,-50 305.48,-50 305.48,-50 338.26,-50 338.26,-50"/>
+<polygon fill="black" stroke="black" points="338.26,-53.5 348.26,-50 338.26,-46.5 338.26,-53.5"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,91 @@
+<svg width="700pt" height="338pt" viewBox="0.00 0.00 700.00 338.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 333.8)">
+<title>HAProxyFlow</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-333.8 696.23,-333.8 696.23,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-307.8" font-family="Arial" font-size="20.00">Механизм health check HAProxy</text>
+<!-- haproxy -->
+<g id="node1" class="node">
+<title>haproxy</title>
+<polygon fill="#ffcdd2" stroke="black" points="414.97,-297.8 277.25,-297.8 277.25,-205.8 414.97,-205.8 414.97,-297.8"/>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-284.8" font-family="Arial" font-size="10.00">HAProxy</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-272.8" font-family="Arial" font-size="10.00">192.168.122.50:5000</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-260.8" font-family="Arial" font-size="10.00">Frontend: ft_postgres</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-248.8" font-family="Arial" font-size="10.00">Backend: bk_postgres</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-236.8" font-family="Arial" font-size="10.00">Health check:</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-224.8" font-family="Arial" font-size="10.00">option httpchk GET /master</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-212.8" font-family="Arial" font-size="10.00">каждые 5 секунд</text>
+</g>
+<!-- check1 -->
+<g id="node2" class="node">
+<title>check1</title>
+<polygon fill="#c8e6c9" stroke="black" points="192.23,-145 0,-145 0,-89 192.23,-89 192.23,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="96.11" y="-132" font-family="Arial" font-size="10.00">Проверка pg-node1</text>
+<text xml:space="preserve" text-anchor="middle" x="96.11" y="-120" font-family="Arial" font-size="10.00">GET http://192.168.122.41:8008/master</text>
+<text xml:space="preserve" text-anchor="middle" x="96.11" y="-108" font-family="Arial" font-size="10.00">Ответ: 200 OK</text>
+<text xml:space="preserve" text-anchor="middle" x="96.11" y="-96" font-family="Arial" font-size="10.00">Статус: UP ✅</text>
+</g>
+<!-- haproxy&#45;&gt;check1 -->
+<g id="edge1" class="edge">
+<title>haproxy-&gt;check1</title>
+<path fill="none" stroke="black" d="M276.81,-252C202.82,-252 96.11,-252 96.11,-252 96.11,-252 96.11,-156.81 96.11,-156.81"/>
+<polygon fill="black" stroke="black" points="99.61,-156.81 96.11,-146.81 92.61,-156.81 99.61,-156.81"/>
+<text xml:space="preserve" text-anchor="middle" x="203.86" y="-171.2" font-family="Times,serif" font-size="14.00">каждые 5с</text>
+</g>
+<!-- check2 -->
+<g id="node3" class="node">
+<title>check2</title>
+<polygon fill="#ffcdd2" stroke="black" points="442.23,-145 250,-145 250,-89 442.23,-89 442.23,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-132" font-family="Arial" font-size="10.00">Проверка pg-node2</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-120" font-family="Arial" font-size="10.00">GET http://192.168.122.42:8008/master</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-108" font-family="Arial" font-size="10.00">Ответ: 503 Not Master</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-96" font-family="Arial" font-size="10.00">Статус: DOWN ❌</text>
+</g>
+<!-- haproxy&#45;&gt;check2 -->
+<g id="edge2" class="edge">
+<title>haproxy-&gt;check2</title>
+<path fill="none" stroke="black" d="M346.11,-205.41C346.11,-205.41 346.11,-156.89 346.11,-156.89"/>
+<polygon fill="black" stroke="black" points="349.61,-156.89 346.11,-146.89 342.61,-156.89 349.61,-156.89"/>
+</g>
+<!-- check3 -->
+<g id="node4" class="node">
+<title>check3</title>
+<polygon fill="#ffcdd2" stroke="black" points="692.23,-145 500,-145 500,-89 692.23,-89 692.23,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="596.11" y="-132" font-family="Arial" font-size="10.00">Проверка pg-node3</text>
+<text xml:space="preserve" text-anchor="middle" x="596.11" y="-120" font-family="Arial" font-size="10.00">GET http://192.168.122.43:8008/master</text>
+<text xml:space="preserve" text-anchor="middle" x="596.11" y="-108" font-family="Arial" font-size="10.00">Ответ: 503 Not Master</text>
+<text xml:space="preserve" text-anchor="middle" x="596.11" y="-96" font-family="Arial" font-size="10.00">Статус: DOWN ❌</text>
+</g>
+<!-- haproxy&#45;&gt;check3 -->
+<g id="edge3" class="edge">
+<title>haproxy-&gt;check3</title>
+<path fill="none" stroke="black" d="M415.42,-252C489.41,-252 596.11,-252 596.11,-252 596.11,-252 596.11,-156.81 596.11,-156.81"/>
+<polygon fill="black" stroke="black" points="599.61,-156.81 596.11,-146.81 592.61,-156.81 599.61,-156.81"/>
+</g>
+<!-- route -->
+<g id="node5" class="node">
+<title>route</title>
+<polygon fill="#e6f4ea" stroke="black" points="423.87,-44 268.35,-44 268.35,0 423.87,0 423.87,-44"/>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-31" font-family="Arial" font-size="10.00">Маршрутизация:</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-19" font-family="Arial" font-size="10.00">Все запросы → pg-node1:5432</text>
+<text xml:space="preserve" text-anchor="middle" x="346.11" y="-7" font-family="Arial" font-size="10.00">(только на Leader)</text>
+</g>
+<!-- check1&#45;&gt;route -->
+<g id="edge4" class="edge">
+<title>check1-&gt;route</title>
+<path fill="none" stroke="black" d="M96.11,-88.75C96.11,-60.75 96.11,-22 96.11,-22 96.11,-22 256.53,-22 256.53,-22"/>
+<polygon fill="black" stroke="black" points="256.53,-25.5 266.53,-22 256.53,-18.5 256.53,-25.5"/>
+</g>
+<!-- check2&#45;&gt;route -->
+<g id="edge5" class="edge">
+<title>check2-&gt;route</title>
+<path fill="none" stroke="#ea4335" stroke-dasharray="5,2" d="M346.11,-88.75C346.11,-88.75 346.11,-55.77 346.11,-55.77"/>
+<polygon fill="#ea4335" stroke="#ea4335" points="349.61,-55.77 346.11,-45.77 342.61,-55.77 349.61,-55.77"/>
+</g>
+<!-- check3&#45;&gt;route -->
+<g id="edge6" class="edge">
+<title>check3-&gt;route</title>
+<path fill="none" stroke="#ea4335" stroke-dasharray="5,2" d="M596.11,-88.75C596.11,-60.75 596.11,-22 596.11,-22 596.11,-22 435.7,-22 435.7,-22"/>
+<polygon fill="#ea4335" stroke="#ea4335" points="435.7,-18.5 425.7,-22 435.7,-25.5 435.7,-18.5"/>
+</g>
+</g>
+</svg>

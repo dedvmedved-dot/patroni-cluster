@@ -1,0 +1,30 @@
+---
+- name: Установка etcd
+  apt:
+    name:
+      - etcd
+      - etcd-client
+    state: present
+    update_cache: yes
+
+- name: Настройка etcd
+  template:
+    src: etcd.conf.j2
+    dest: /etc/default/etcd
+  notify: restart etcd
+
+- name: Запуск etcd
+  systemd:
+    name: etcd
+    state: started
+    enabled: yes
+
+- name: Проверка кластера etcd
+  shell: etcdctl member list
+  register: etcd_status
+  ignore_errors: yes
+
+- name: Вывод статуса etcd
+  debug:
+    msg: "{{ etcd_status.stdout_lines }}"
+  ignore_errors: yes

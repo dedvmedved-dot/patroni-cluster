@@ -1,0 +1,90 @@
+<svg width="357pt" height="583pt" viewBox="0.00 0.00 357.00 583.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 579.2)">
+<title>TerraformFlow</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-579.2 353.4,-579.2 353.4,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-553.2" font-family="Arial" font-size="20.00">Процесс создания инфраструктуры</text>
+<!-- start -->
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#e8f0fe" stroke="black" cx="174.7" cy="-525.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-522.2" font-family="Arial" font-size="10.00">Старт</text>
+</g>
+<!-- step1 -->
+<g id="node2" class="node">
+<title>step1</title>
+<polygon fill="#fce8e6" stroke="black" points="234.1,-471.2 115.3,-471.2 115.3,-415.2 234.1,-415.2 234.1,-471.2"/>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-458.2" font-family="Arial" font-size="10.00">terraform init</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-446.2" font-family="Arial" font-size="10.00">Загрузка провайдера</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-434.2" font-family="Arial" font-size="10.00">libvirt 0.7.1</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-422.2" font-family="Arial" font-size="10.00">из локального кэша</text>
+</g>
+<!-- start&#45;&gt;step1 -->
+<g id="edge1" class="edge">
+<title>start-&gt;step1</title>
+<path fill="none" stroke="black" d="M174.7,-507C174.7,-507 174.7,-483.17 174.7,-483.17"/>
+<polygon fill="black" stroke="black" points="178.2,-483.17 174.7,-473.17 171.2,-483.17 178.2,-483.17"/>
+</g>
+<!-- step2 -->
+<g id="node3" class="node">
+<title>step2</title>
+<polygon fill="#e6f4ea" stroke="black" points="222.99,-379.2 126.41,-379.2 126.41,-323.2 222.99,-323.2 222.99,-379.2"/>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-366.2" font-family="Arial" font-size="10.00">terraform plan</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-354.2" font-family="Arial" font-size="10.00">План: 22 ресурса</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-342.2" font-family="Arial" font-size="10.00">7 ВМ + диски +</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-330.2" font-family="Arial" font-size="10.00">cloud-init ISO</text>
+</g>
+<!-- step1&#45;&gt;step2 -->
+<g id="edge2" class="edge">
+<title>step1-&gt;step2</title>
+<path fill="none" stroke="black" d="M174.7,-414.84C174.7,-414.84 174.7,-391.13 174.7,-391.13"/>
+<polygon fill="black" stroke="black" points="178.2,-391.13 174.7,-381.13 171.2,-391.13 178.2,-391.13"/>
+</g>
+<!-- step3 -->
+<g id="node4" class="node">
+<title>step3</title>
+<polygon fill="#fff3e0" stroke="black" points="249.4,-287.2 100,-287.2 100,-207.2 249.4,-207.2 249.4,-287.2"/>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-274.2" font-family="Arial" font-size="10.00">terraform apply</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-262.2" font-family="Arial" font-size="10.00">Создание:</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-250.2" font-family="Arial" font-size="10.00">- libvirt_volume.ubuntu_image</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-238.2" font-family="Arial" font-size="10.00">- libvirt_volume.disk (×7)</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-226.2" font-family="Arial" font-size="10.00">- libvirt_cloudinit_disk (×7)</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-214.2" font-family="Arial" font-size="10.00">- libvirt_domain.vm (×7)</text>
+</g>
+<!-- step2&#45;&gt;step3 -->
+<g id="edge3" class="edge">
+<title>step2-&gt;step3</title>
+<path fill="none" stroke="black" d="M174.7,-322.78C174.7,-322.78 174.7,-299.18 174.7,-299.18"/>
+<polygon fill="black" stroke="black" points="178.2,-299.18 174.7,-289.18 171.2,-299.18 178.2,-299.18"/>
+</g>
+<!-- step4 -->
+<g id="node5" class="node">
+<title>step4</title>
+<polygon fill="#ffcdd2" stroke="black" points="250.21,-171.2 99.19,-171.2 99.19,-115.2 250.21,-115.2 250.21,-171.2"/>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-158.2" font-family="Arial" font-size="10.00">Проблема: DHCP не выдал IP</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-146.2" font-family="Arial" font-size="10.00">Решение: DHCP-резервации</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-134.2" font-family="Arial" font-size="10.00">по MAC-адресам</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-122.2" font-family="Arial" font-size="10.00">+ перезапуск libvirtd</text>
+</g>
+<!-- step3&#45;&gt;step4 -->
+<g id="edge4" class="edge">
+<title>step3-&gt;step4</title>
+<path fill="none" stroke="black" d="M174.7,-206.99C174.7,-206.99 174.7,-182.9 174.7,-182.9"/>
+<polygon fill="black" stroke="black" points="178.2,-182.9 174.7,-172.9 171.2,-182.9 178.2,-182.9"/>
+</g>
+<!-- end -->
+<g id="node6" class="node">
+<title>end</title>
+<ellipse fill="#c8e6c9" stroke="black" cx="174.7" cy="-39.6" rx="58.47" ry="39.6"/>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-54.6" font-family="Arial" font-size="10.00">7 ВМ запущены</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-42.6" font-family="Arial" font-size="10.00">3 PostgreSQL</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-30.6" font-family="Arial" font-size="10.00">3 etcd</text>
+<text xml:space="preserve" text-anchor="middle" x="174.7" y="-18.6" font-family="Arial" font-size="10.00">1 HAProxy</text>
+</g>
+<!-- step4&#45;&gt;end -->
+<g id="edge5" class="edge">
+<title>step4-&gt;end</title>
+<path fill="none" stroke="black" d="M174.7,-114.89C174.7,-114.89 174.7,-91.04 174.7,-91.04"/>
+<polygon fill="black" stroke="black" points="178.2,-91.04 174.7,-81.04 171.2,-91.04 178.2,-91.04"/>
+</g>
+</g>
+</svg>

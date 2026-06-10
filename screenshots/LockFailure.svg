@@ -1,0 +1,96 @@
+<svg width="352pt" height="824pt" viewBox="0.00 0.00 352.00 824.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 819.71)">
+<title>LockFailure</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-819.71 348.09,-819.71 348.09,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-795.51" font-family="Arial" font-size="18.00">Почему Lock не создавался с etcd: (v2)</text>
+<!-- patroni_start -->
+<g id="node1" class="node">
+<title>patroni_start</title>
+<polygon fill="#e8f0fe" stroke="black" points="226.13,-786.11 117.95,-786.11 117.95,-742.11 226.13,-742.11 226.13,-786.11"/>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-773.11" font-family="Arial" font-size="10.00">Patroni стартует</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-761.11" font-family="Arial" font-size="10.00">читает patroni.yml</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-749.11" font-family="Arial" font-size="10.00">видит секцию 'etcd:'</text>
+</g>
+<!-- choose_client -->
+<g id="node2" class="node">
+<title>choose_client</title>
+<polygon fill="#fff3e0" stroke="black" points="235.34,-706.11 108.74,-706.11 108.74,-590.11 235.34,-590.11 235.34,-706.11"/>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-693.11" font-family="Arial" font-size="10.00">Patroni выбирает</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-681.11" font-family="Arial" font-size="10.00">клиент: etcd.py</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-669.11" font-family="Arial" font-size="10.00">(import python-etcd)</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-645.11" font-family="Arial" font-size="10.00">python-etcd использует</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-633.11" font-family="Arial" font-size="10.00">etcd v2 HTTP API</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-621.11" font-family="Arial" font-size="10.00">PUT /v2/keys/...</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-609.11" font-family="Arial" font-size="10.00">с параметром</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-597.11" font-family="Arial" font-size="10.00">prevExist=False</text>
+</g>
+<!-- patroni_start&#45;&gt;choose_client -->
+<g id="edge1" class="edge">
+<title>patroni_start-&gt;choose_client</title>
+<path fill="none" stroke="black" d="M172.04,-741.74C172.04,-741.74 172.04,-718.07 172.04,-718.07"/>
+<polygon fill="black" stroke="black" points="175.54,-718.07 172.04,-708.07 168.54,-718.07 175.54,-718.07"/>
+</g>
+<!-- etcd_receives -->
+<g id="node3" class="node">
+<title>etcd_receives</title>
+<polygon fill="#fff3e0" stroke="black" points="239.93,-554.11 104.16,-554.11 104.16,-450.11 239.93,-450.11 239.93,-554.11"/>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-541.11" font-family="Arial" font-size="10.00">etcd 3.3 получает</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-529.11" font-family="Arial" font-size="10.00">запрос через v2 API</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-505.11" font-family="Arial" font-size="10.00">v2 API включён</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-493.11" font-family="Arial" font-size="10.00">(ETCD_ENABLE_V2=true)</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-469.11" font-family="Arial" font-size="10.00">etcd обрабатывает</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-457.11" font-family="Arial" font-size="10.00">запрос в ХРАНИЛИЩЕ v2</text>
+</g>
+<!-- choose_client&#45;&gt;etcd_receives -->
+<g id="edge2" class="edge">
+<title>choose_client-&gt;etcd_receives</title>
+<path fill="none" stroke="black" d="M172.04,-589.99C172.04,-589.99 172.04,-565.87 172.04,-565.87"/>
+<polygon fill="black" stroke="black" points="175.54,-565.87 172.04,-555.87 168.54,-565.87 175.54,-565.87"/>
+</g>
+<!-- problem -->
+<g id="node4" class="node">
+<title>problem</title>
+<polygon fill="#ffcdd2" stroke="black" stroke-width="2" points="244.51,-414.11 99.58,-414.11 99.58,-166.11 244.51,-166.11 244.51,-414.11"/>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-401.11" font-family="Arial" font-size="10.00">ПРОБЛЕМА:</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-377.11" font-family="Arial" font-size="10.00">etcd 3.3.25 имеет БАГ</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-365.11" font-family="Arial" font-size="10.00">в реализации v2 API:</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-353.11" font-family="Arial" font-size="10.00">compare-and-swap</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-341.11" font-family="Arial" font-size="10.00">с prevExist=False</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-329.11" font-family="Arial" font-size="10.00">не создаёт ключ</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-317.11" font-family="Arial" font-size="10.00">с TTL корректно</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-293.11" font-family="Arial" font-size="10.00">Вместо этого:</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-281.11" font-family="Arial" font-size="10.00">1. Создаётся ключ без TTL</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-269.11" font-family="Arial" font-size="10.00">2. Patroni ждёт вечный ключ</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-257.11" font-family="Arial" font-size="10.00">3. Lock никогда</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-245.11" font-family="Arial" font-size="10.00">   не освобождается</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-221.11" font-family="Arial" font-size="10.00">Либо:</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-209.11" font-family="Arial" font-size="10.00">etcd v2 API в 3.3</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-197.11" font-family="Arial" font-size="10.00">возвращает ошибку</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-185.11" font-family="Arial" font-size="10.00">которую python-etcd</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-173.11" font-family="Arial" font-size="10.00">не обрабатывает</text>
+</g>
+<!-- etcd_receives&#45;&gt;problem -->
+<g id="edge3" class="edge">
+<title>etcd_receives-&gt;problem</title>
+<path fill="none" stroke="black" d="M172.04,-449.7C172.04,-449.7 172.04,-426.49 172.04,-426.49"/>
+<polygon fill="black" stroke="black" points="175.54,-426.49 172.04,-416.49 168.54,-426.49 175.54,-426.49"/>
+</g>
+<!-- result -->
+<g id="node5" class="node">
+<title>result</title>
+<ellipse fill="#ef9a9a" stroke="black" cx="172.04" cy="-65.05" rx="71.01" ry="65.05"/>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-98.05" font-family="Arial" font-size="10.00">Результат:</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-86.05" font-family="Arial" font-size="10.00">'Lock owner: None'</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-74.05" font-family="Arial" font-size="10.00">'waiting for leader</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-62.05" font-family="Arial" font-size="10.00">to bootstrap'</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-38.05" font-family="Arial" font-size="10.00">Patroni не может</text>
+<text xml:space="preserve" text-anchor="middle" x="172.04" y="-26.05" font-family="Arial" font-size="10.00">стать лидером</text>
+</g>
+<!-- problem&#45;&gt;result -->
+<g id="edge4" class="edge">
+<title>problem-&gt;result</title>
+<path fill="none" stroke="black" d="M172.04,-165.4C172.04,-165.4 172.04,-141.84 172.04,-141.84"/>
+<polygon fill="black" stroke="black" points="175.54,-141.84 172.04,-131.84 168.54,-141.84 175.54,-141.84"/>
+</g>
+</g>
+</svg>

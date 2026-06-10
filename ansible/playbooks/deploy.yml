@@ -1,0 +1,15 @@
+---
+- hosts: etcd
+  become: yes
+  roles:
+    - roles/etcd
+
+- hosts: postgres
+  become: yes
+  roles:
+    - roles/postgres
+
+- hosts: haproxy
+  become: yes
+  roles:
+    - roles/haproxy
