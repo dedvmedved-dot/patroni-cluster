@@ -32,99 +32,8 @@
 ## 2. Архитектура кластера
 
 ### Схема: Архитектура Patroni Cluster
-
-```dot
-digraph PatroniArchitecture {
-    label="Архитектура Patroni Cluster";
-    labelloc=t;
-    fontsize=20;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.8;
-    ranksep=0.7;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=11];
-    
-    subgraph cluster_clients {
-        label="Клиенты приложений";
-        style=filled;
-        fillcolor="#E8F0FE";
-        fontsize=13;
-        
-        app [label="Веб-приложение\nили psql клиент", shape=oval, fillcolor="#BBDEFB", style=filled];
-    }
-    
-    subgraph cluster_haproxy {
-        label="Балансировщик (HAProxy)";
-        style=filled;
-        fillcolor="#FCE8E6";
-        color="#EA4335";
-        fontsize=14;
-        
-        haproxy [label="haproxy\n192.168.122.50:5000\nHealth check: GET /master\nна порту 8008\nНаправляет запросы\nтолько на Leader", fillcolor="#FFCDD2", style=filled];
-    }
-    
-    subgraph cluster_pg {
-        label="PostgreSQL + Patroni Cluster";
-        style=filled;
-        fillcolor="#E6F4EA";
-        color="#34A853";
-        fontsize=14;
-        
-        node1 [label="pg-node1\n192.168.122.41\nPostgreSQL 14\nPatroni\nREST API :8008\nРоль: Leader", fillcolor="#A5D6A7", style=filled];
-        node2 [label="pg-node2\n192.168.122.42\nPostgreSQL 14\nPatroni\nREST API :8008\nРоль: Replica", fillcolor="#C8E6C9", style=filled];
-        node3 [label="pg-node3\n192.168.122.43\nPostgreSQL 14\nPatroni\nREST API :8008\nРоль: Replica", fillcolor="#C8E6C9", style=filled];
-        
-        node1 -> node2 [label="Streaming\nReplication", color="#34A853", penwidth=2];
-        node1 -> node3 [label="Streaming\nReplication", color="#34A853", penwidth=2];
-        node2 -> node1 [label="Если Leader\nменяется", style=dashed, color="#34A853"];
-        node3 -> node1 [label="Если Leader\nменяется", style=dashed, color="#34A853"];
-    }
-    
-    subgraph cluster_etcd {
-        label="Сервис-дискавери (etcd)";
-        style=filled;
-        fillcolor="#FFF3E0";
-        color="#FB8C00";
-        fontsize=14;
-        
-        etcd1 [label="etcd-node1\n192.168.122.51\nRaft Leader", fillcolor="#FFE0B2", style=filled];
-        etcd2 [label="etcd-node2\n192.168.122.52\nRaft Follower", fillcolor="#FFE0B2", style=filled];
-        etcd3 [label="etcd-node3\n192.168.122.53\nRaft Follower", fillcolor="#FFE0B2", style=filled];
-        
-        etcd1 -> etcd2 [label="Raft\nConsensus", dir=both, color="#FB8C00", penwidth=2];
-        etcd2 -> etcd3 [label="Raft\nConsensus", dir=both, color="#FB8C00", penwidth=2];
-        etcd3 -> etcd1 [label="Raft\nConsensus", dir=both, color="#FB8C00", penwidth=2];
-    }
-    
-    subgraph cluster_management {
-        label="Infrastructure as Code";
-        style=filled;
-        fillcolor="#E0E0E0";
-        fontsize=13;
-        
-        tf [label="Terraform\nСоздание 7 ВМ", fillcolor="#BDBDBD", style=filled];
-        ansible [label="Ansible\nНастройка etcd,\nPatroni, HAProxy", fillcolor="#BDBDBD", style=filled];
-    }
-    
-    app -> haproxy [label="Запрос на\nпорт 5000", color="#EA4335", penwidth=2];
-    haproxy -> node1 [label="READ/WRITE\n(только Leader)", color="#EA4335", penwidth=2];
-    haproxy -> node2 [label="Только если\nстал Leader", style=dashed, color="#EA4335"];
-    haproxy -> node3 [label="Только если\nстал Leader", style=dashed, color="#EA4335"];
-    
-    node1 -> etcd1 [label="Запись\nконфигурации", color="#FB8C00", style=dotted];
-    node2 -> etcd1 [label="Чтение\nконфигурации", color="#FB8C00", style=dotted];
-    node3 -> etcd1 [label="Чтение\nконфигурации", color="#FB8C00", style=dotted];
-    
-    tf -> node1 [style=dotted, color="#616161"];
-    tf -> etcd1 [style=dotted, color="#616161"];
-    tf -> haproxy [style=dotted, color="#616161"];
-    ansible -> node1 [style=dashed, color="#616161"];
-    ansible -> etcd1 [style=dashed, color="#616161"];
-    ansible -> haproxy [style=dashed, color="#616161"];
-}
-```
+![Архитектура Patroni Cluster](screenshots/PatroniArchitecture.svg)
+---
 
 ### Описание архитектуры
 
@@ -141,106 +50,13 @@ digraph PatroniArchitecture {
 ## 3. Использованные технологии
 
 ### Схема: Технологический стек
-
-```dot
-digraph TechStack {
-    label="Технологический стек Patroni Cluster";
-    labelloc=t;
-    fontsize=20;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.8;
-    ranksep=0.6;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=11];
-    
-    subgraph cluster_iaac {
-        label="Infrastructure as Code";
-        style=filled;
-        fillcolor="#E0E0E0";
-        fontsize=13;
-        
-        tf [label="Terraform 1.12\nПровайдер libvirt 0.7.1\n7 виртуальных машин\nKVM/QEMU\nОбраз Ubuntu 22.04", fillcolor="#BDBDBD", style=filled];
-        ansible [label="Ansible\n3 роли: etcd, postgres, haproxy\nШаблоны Jinja2\nHandlers перезапуска", fillcolor="#BDBDBD", style=filled];
-    }
-    
-    subgraph cluster_etcd_tech {
-        label="Сервис-дискавери";
-        style=filled;
-        fillcolor="#FFF3E0";
-        fontsize=13;
-        
-        etcd [label="etcd 3.3\nРаспределённое\nkey-value хранилище\nRaft-консенсус\nAPI v2 и v3\nПорты: 2379, 2380", fillcolor="#FFE0B2", style=filled];
-    }
-    
-    subgraph cluster_patroni_tech {
-        label="Управление кластером";
-        style=filled;
-        fillcolor="#E6F4EA";
-        fontsize=13;
-        
-        patroni [label="Patroni 4.1.3\nУправление PostgreSQL\nАвто-фейловер\nREST API :8008\netcd3 integration\npython-etcd", fillcolor="#A5D6A7", style=filled];
-        pg [label="PostgreSQL 14\nРеляционная СУБД\nStreaming Replication\nWAL-логи\nPort 5432", fillcolor="#A5D6A7", style=filled];
-    }
-    
-    subgraph cluster_haproxy_tech {
-        label="Балансировка";
-        style=filled;
-        fillcolor="#FCE8E6";
-        fontsize=13;
-        
-        haproxy [label="HAProxy\nTCP-балансировщик\nHealth check: HTTP\nПорт 5000 → 5432\nТолько на Leader", fillcolor="#FFCDD2", style=filled];
-    }
-    
-    tf -> etcd [style=dotted, label="создаёт ВМ"];
-    tf -> patroni [style=dotted];
-    tf -> haproxy [style=dotted];
-    ansible -> etcd [style=dashed, label="устанавливает"];
-    ansible -> patroni [style=dashed];
-    ansible -> haproxy [style=dashed];
-    patroni -> pg [label="управляет", penwidth=2];
-    patroni -> etcd [label="читает/пишет\nконфигурацию", dir=both, color="#FB8C00", penwidth=2];
-    haproxy -> patroni [label="health check\nGET /master", color="#EA4335"];
-    haproxy -> pg [label="проксирует\nзапросы", color="#EA4335"];
-}
-```
-
+![Технологический стек](screenshots/TechStack.svg)
 ---
-
 ## 4. Создание инфраструктуры: Terraform
 
 ### Схема: Создание ВМ через Terraform
-
-```dot
-digraph TerraformFlow {
-    label="Процесс создания инфраструктуры";
-    labelloc=t;
-    fontsize=20;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.6;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    start [label="Старт", shape=oval, fillcolor="#E8F0FE", style=filled];
-    
-    step1 [label="terraform init\nЗагрузка провайдера\nlibvirt 0.7.1\nиз локального кэша", fillcolor="#FCE8E6", style=filled];
-    step2 [label="terraform plan\nПлан: 22 ресурса\n7 ВМ + диски +\ncloud-init ISO", fillcolor="#E6F4EA", style=filled];
-    step3 [label="terraform apply\nСоздание:\n- libvirt_volume.ubuntu_image\n- libvirt_volume.disk (×7)\n- libvirt_cloudinit_disk (×7)\n- libvirt_domain.vm (×7)", fillcolor="#FFF3E0", style=filled];
-    step4 [label="Проблема: DHCP не выдал IP\nРешение: DHCP-резервации\nпо MAC-адресам\n+ перезапуск libvirtd", fillcolor="#FFCDD2", style=filled];
-    
-    end [label="7 ВМ запущены\n3 PostgreSQL\n3 etcd\n1 HAProxy", shape=oval, fillcolor="#C8E6C9", style=filled];
-    
-    start -> step1;
-    step1 -> step2;
-    step2 -> step3;
-    step3 -> step4;
-    step4 -> end;
-}
-```
+![ТСоздание ВМ через Terraform](screenshots/TerraformFlow.svg)
+---
 
 ### Конфигурация Terraform
 
@@ -256,86 +72,15 @@ digraph TerraformFlow {
 ## 5. Настройка серверов: Ansible
 
 ### Схема: Роли Ansible
-
-```dot
-digraph AnsibleRoles {
-    label="Структура ролей Ansible";
-    labelloc=t;
-    fontsize=20;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    playbook [label="ansible-playbook\ndeploy.yml", shape=oval, fillcolor="#E8F0FE", style=filled];
-    
-    role1 [label="Роль etcd\n- Установка etcd\n- Настройка кластера\n  из 3 нод\n- etcd.conf шаблон\n- Запуск сервиса", fillcolor="#FFF3E0", style=filled];
-    role2 [label="Роль postgres\n- Установка PostgreSQL\n- Установка Patroni\n- patroni.yml шаблон\n- systemd unit\n- Запуск Patroni", fillcolor="#E6F4EA", style=filled];
-    role3 [label="Роль haproxy\n- Установка HAProxy\n- haproxy.cfg шаблон\n- Health check\n  GET /master\n- Запуск HAProxy", fillcolor="#FCE8E6", style=filled];
-    
-    done [label="Кластер готов", shape=oval, fillcolor="#C8E6C9", style=filled];
-    
-    playbook -> role1;
-    playbook -> role2;
-    playbook -> role3;
-    role1 -> done;
-    role2 -> done;
-    role3 -> done;
-}
-```
-
+![Роли Ansible](screenshots/AnsibleRoles.svg)
 ---
+
 
 ## 6. Сервис-дискавери: etcd
 
 ### Схема: etcd кластер
-
-```dot
-digraph EtcdCluster {
-    label="Кластер etcd (сервис-дискавери)";
-    labelloc=t;
-    fontsize=20;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.8;
-    ranksep=0.6;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=11];
-    
-    subgraph cluster_etcd_nodes {
-        label="etcd Cluster (Raft)";
-        style=filled;
-        fillcolor="#FFF3E0";
-        fontsize=14;
-        
-        etcd1 [label="etcd-node1\n.122.51:2379\nRaft Leader\nПринимает запись\nРеплицирует на\nfollower-ов", fillcolor="#FFE0B2", style=filled];
-        etcd2 [label="etcd-node2\n.122.52:2379\nRaft Follower\nПринимает чтение\nГолосует за лидера", fillcolor="#FFE0B2", style=filled];
-        etcd3 [label="etcd-node3\n.122.53:2379\nRaft Follower\nПринимает чтение\nГолосует за лидера", fillcolor="#FFE0B2", style=filled];
-        
-        etcd1 -> etcd2 [label="Raft log\nreplication", color="#FB8C00", penwidth=2];
-        etcd1 -> etcd3 [label="Raft log\nreplication", color="#FB8C00", penwidth=2];
-        etcd2 -> etcd1 [label="Vote", color="#FB8C00"];
-        etcd3 -> etcd1 [label="Vote", color="#FB8C00"];
-    }
-    
-    subgraph cluster_data {
-        label="Данные кластера Patroni в etcd";
-        style=filled;
-        fillcolor="#E6F4EA";
-        fontsize=13;
-        
-        data [label="/db/postgres-cluster/\n├── leader: pg-node1\n├── members/\n│   ├── pg-node1: {conn_url, api_url}\n│   ├── pg-node2: {conn_url, api_url}\n│   └── pg-node3: {conn_url, api_url}\n├── initialize: 7649773048994558807\n└── config: {ttl, loop_wait, ...}", shape=note, fillcolor="#C8E6C9", style=filled];
-    }
-    
-    etcd1 -> data [label="хранит", color="#34A853"];
-    etcd2 -> data [label="реплика", style=dashed, color="#34A853"];
-    etcd3 -> data [label="реплика", style=dashed, color="#34A853"];
-}
-```
+![etcd кластер](screenshots/EtcdCluster.svg)
+---
 
 ### Описание etcd
 
@@ -354,43 +99,8 @@ digraph EtcdCluster {
 ## 7. PostgreSQL + Patroni
 
 ### Схема: Процесс фейловера
-
-```dot
-digraph FailoverProcess {
-    label="Процесс автоматического фейловера Patroni";
-    labelloc=t;
-    fontsize=20;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.8;
-    ranksep=0.6;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    normal [label="НОРМАЛЬНЫЙ РЕЖИМ\npg-node1: Leader\npg-node2: Replica\npg-node3: Replica\nВсе пишут в etcd\nheartbeat каждые loop_wait (10 сек)", fillcolor="#C8E6C9", style=filled];
-    
-    failure [label="ОТКАЗ LEADER\npg-node1 ✗ упал\nПерестал обновлять\nlock в etcd", fillcolor="#FFCDD2", style=filled];
-    
-    detect [label="ОБНАРУЖЕНИЕ\netcd: TTL ключа leader\nистекает через 30 сек\nPatroni на pg-node2\nвидит, что lock свободен", fillcolor="#FFF3E0", style=filled];
-    
-    election [label="ВЫБОРЫ\npg-node2 пытается\nзахватить lock в etcd\n(compare-and-swap)\nСоздаёт новый ключ\nleader = pg-node2", fillcolor="#FFF3E0", style=filled];
-    
-    promote [label="ПОВЫШЕНИЕ\npg-node2 выполняет\npg_ctl promote\nСтановится Leader\nУвеличивает Timeline\nTL: 1 → 2", fillcolor="#E6F4EA", style=filled];
-    
-    reconnect [label="ВОССТАНОВЛЕНИЕ\npg-node3 переподключается\nк новому Leader\nНачинает репликацию\nс новой позиции", fillcolor="#E6F4EA", style=filled];
-    
-    healed [label="НОВЫЙ НОРМАЛЬНЫЙ РЕЖИМ\npg-node1: выключен\npg-node2: Leader (TL=2)\npg-node3: Replica\npg-node1 догонит\nчерез pg_rewind", fillcolor="#C8E6C9", style=filled];
-    
-    normal -> failure [label="virsh destroy\npg-node1"];
-    failure -> detect;
-    detect -> election;
-    election -> promote;
-    promote -> reconnect;
-    reconnect -> healed;
-}
-```
-
+![Процесс фейловера](screenshots/FailoverProcess.svg)
+---
 ### Как работает Patroni?
 
 **1. Лидерство через distributed lock:**
@@ -412,36 +122,8 @@ Patroni использует etcd для создания lock-ключа с TTL
 ## 8. Балансировщик: HAProxy
 
 ### Схема: HAProxy health check
-
-```dot
-digraph HAProxyFlow {
-    label="Механизм health check HAProxy";
-    labelloc=t;
-    fontsize=20;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.8;
-    ranksep=0.6;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    haproxy [label="HAProxy\n192.168.122.50:5000\nFrontend: ft_postgres\nBackend: bk_postgres\nHealth check:\noption httpchk GET /master\nкаждые 5 секунд", fillcolor="#FFCDD2", style=filled];
-    
-    check1 [label="Проверка pg-node1\nGET http://192.168.122.41:8008/master\nОтвет: 200 OK\nСтатус: UP ✅", fillcolor="#C8E6C9", style=filled];
-    check2 [label="Проверка pg-node2\nGET http://192.168.122.42:8008/master\nОтвет: 503 Not Master\nСтатус: DOWN ❌", fillcolor="#FFCDD2", style=filled];
-    check3 [label="Проверка pg-node3\nGET http://192.168.122.43:8008/master\nОтвет: 503 Not Master\nСтатус: DOWN ❌", fillcolor="#FFCDD2", style=filled];
-    
-    route [label="Маршрутизация:\nВсе запросы → pg-node1:5432\n(только на Leader)", fillcolor="#E6F4EA", style=filled];
-    
-    haproxy -> check1 [label="каждые 5с"];
-    haproxy -> check2;
-    haproxy -> check3;
-    check1 -> route;
-    check2 -> route [style=dashed, color="#EA4335"];
-    check3 -> route [style=dashed, color="#EA4335"];
-}
-```
+![HAProxy health check](screenshots/HAProxyFlow.svg)
+---
 
 ### Как работает HAProxy?
 
@@ -458,36 +140,8 @@ HAProxy направляет клиентские запросы (порт 5000)
 ## 9. Ключевая проблема: etcd v2 vs etcd3
 
 ### Схема: Поиск и решение проблемы
-
-```dot
-digraph RootCauseAnalysis {
-    label="Анализ корневой причины: etcd v2 vs etcd3";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    symptom [label="Симптом:\nPatroni пишет\n'Lock owner: None'\n'waiting for leader\nto bootstrap'", shape=octagon, fillcolor="#FFCDD2", style=filled];
-    
-    hypotheses [label="Проверенные гипотезы:\n❌ etcd не запущен → запущен\n❌ Сеть закрыта → порты открыты\n❌ etcd v2 API отключён → включён\n❌ python-etcd не может lock → может!\n❌ Ключи не в том пространстве → v2/v3\n❌ AppArmor блокирует → отключён", fillcolor="#FFF3E0", style=filled];
-    
-    discovery [label="Ключевое открытие:\nВ исходном конфиге:\n  etcd:\n    host: 192.168.122.51:2379\n\nА должно быть:\n  etcd3:\n    hosts: 192.168.122.51:2379,...\n\netcd: → python-etcd (v2 API)\netcd3: → встроенный etcd3-клиент", fillcolor="#FFE0B2", style=filled];
-    
-    technical [label="Техническая причина:\nPatroni 4.x имеет ДВА etcd-клиента:\n1. patroni/dcs/etcd.py\n   → import etcd (python-etcd)\n   → etcd v2 API\n   → НЕ работает с etcd 3.3\n\n2. patroni/dcs/etcd3.py\n   → встроенный HTTP-клиент\n   → etcd v3 API\n   → работает идеально", fillcolor="#FFE0B2", style=filled];
-    
-    fix [label="Решение:\nЗаменить 'etcd:' на 'etcd3:'\nв patroni.yml\n\nРезультат: мгновенный успех\nRole: Leader\nState: running\nTL: 1", fillcolor="#C8E6C9", style=filled, penwidth=2];
-    
-    symptom -> hypotheses;
-    hypotheses -> discovery;
-    discovery -> technical;
-    technical -> fix;
-}
-```
+![Поиск и решение проблемы(screenshots/RootCauseAnalysis.svg)
+---
 
 ### Хронология поиска
 
@@ -509,36 +163,8 @@ digraph RootCauseAnalysis {
 ## 10. Проверка отказоустойчивости
 
 ### Схема: Тестирование фейловера
-
-```dot
-digraph FailoverTest {
-    label="Методика тестирования отказоустойчивости";
-    labelloc=t;
-    fontsize=20;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.8;
-    ranksep=0.6;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    test1 [label="Тест 1: Исходное состояние\npg-node1: Leader (TL=1)\npg-node2: Replica\npg-node3: Replica\nКластер работает ✅", fillcolor="#C8E6C9", style=filled];
-    
-    test2 [label="Тест 2: Отказ Leader\nvirsh destroy pg-node1\nОжидание: 30 сек\nНовый Leader: pg-node2\nTL: 2\nКластер продолжил работу ✅", fillcolor="#E6F4EA", style=filled];
-    
-    test3 [label="Тест 3: Создание БД\nCREATE DATABASE test_cluster\nна новом Leader\nБД создана ✅", fillcolor="#E6F4EA", style=filled];
-    
-    test4 [label="Тест 4: Репликация\nПроверка БД на pg-node3\ntest_cluster существует\nРепликация работает ✅", fillcolor="#E6F4EA", style=filled];
-    
-    test5 [label="Тест 5: Восстановление\nvirsh start pg-node1\npg-node1 возвращается\nкак Replica\nTL=2, догоняет\nчерез pg_rewind ✅", fillcolor="#E6F4EA", style=filled];
-    
-    test1 -> test2;
-    test2 -> test3;
-    test3 -> test4;
-    test4 -> test5;
-}
-```
+![Тестирование фейловера(screenshots/FailoverTest.svg)
+---
 
 ### Результаты тестов
 
@@ -1174,128 +800,14 @@ psql -h 192.168.122.50 -p 5000 -U postgres -d postgres
 Это была **самая сложная проблема** за все домашние задания. Мы потратили 2+ часа на поиск корневой причины. Вот полная история.
 
 ### Схема: Полный путь расследования
-
-```dot
-digraph InvestigationTimeline {
-    label="Хронология расследования: Patroni + etcd";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    start [label="Старт:\nAnsible отработал без ошибок\nPatroni установлен на 3 нодах\netcd кластер из 3 нод работает", shape=oval, fillcolor="#E8F0FE", style=filled];
-    
-    symptom [label="Симптом:\npatronictl list показывает:\nRole: Replica\nState: stopped или\nState: start failed\n\nЛог Patroni:\n'waiting for leader to bootstrap'\n'Lock owner: None'", shape=octagon, fillcolor="#FFCDD2", style=filled];
-    
-    subgraph cluster_phase1 {
-        label="Фаза 1: Проверка etcd";
-        style=filled;
-        fillcolor="#FFF3E0";
-        fontsize=13;
-        
-        h1 [label="Гипотеза 1:\netcd не работает\n\nПроверка:\netcdctl member list\n→ 3 ноды, etcd-node2 Leader\n\nРезультат: ❌ не подтвердилось\netcd работает исправно", fillcolor="#FFE0B2", style=filled];
-        
-        h2 [label="Гипотеза 2:\netcd v2 API отключён\n\nПроверка:\ncurl http://etcd:2379/v2/keys/\n→ работает\nETCD_ENABLE_V2=true\n\nРезультат: ❌ не подтвердилось\nv2 API включён", fillcolor="#FFE0B2", style=filled];
-        
-        h3 [label="Гипотеза 3:\nСеть между нодами закрыта\n\nПроверка:\nnc -zv pg-node1 2379\n→ порты открыты\niptables -F на всех нодах\n\nРезультат: ❌ не подтвердилось\nсеть работает", fillcolor="#FFE0B2", style=filled];
-    }
-    
-    subgraph cluster_phase2 {
-        label="Фаза 2: Проверка python-etcd";
-        style=filled;
-        fillcolor="#E6F4EA";
-        fontsize=13;
-        
-        h4 [label="Гипотеза 4:\npython-etcd не может\nсоздать lock\n\nПроверка:\npython3 скрипт с\nc.write(prevExist=False, ttl=30)\n→ 'SUCCESS: Lock created'\n\nРезультат: ❌ не подтвердилось\npython-etcd работает", fillcolor="#C8E6C9", style=filled];
-        
-        h5 [label="Гипотеза 5:\nДиректория /db не существует\nв etcd v2\n\nПроверка:\netcdctl ls /db\n→ 'Key not found'\netcdctl mkdir /db\n→ директория создана\n\nРезультат: ❌ не помогло\nPatroni всё ещё ждёт", fillcolor="#C8E6C9", style=filled];
-        
-        h6 [label="Гипотеза 6:\nНесовместимость версий\nPatroni 4.x vs etcd 3.3\n\nПроверка:\nПонизили до Patroni 3.0\n→ та же проблема\n\nРезультат: ❌ не в версии дело", fillcolor="#C8E6C9", style=filled];
-    }
-    
-    subgraph cluster_phase3 {
-        label="Фаза 3: Прорыв";
-        style=filled;
-        fillcolor="#FCE8E6";
-        fontsize=13;
-        
-        discovery [label="КЛЮЧЕВОЕ ОТКРЫТИЕ:\n\nВ исходном конфиге patroni.yml:\n  etcd:\n    host: 192.168.122.51:2379\n\nНО! В Patroni 4.x есть ДВА клиента:\n1. patroni/dcs/etcd.py\n   → import etcd (python-etcd)\n   → etcd v2 API\n   → НЕ работает с etcd 3.3\n\n2. patroni/dcs/etcd3.py\n   → встроенный HTTP-клиент\n   → etcd v3 API\n   → работает идеально\n\nВыбор клиента зависит от\nключа в конфиге:\n  etcd:  → v2 (python-etcd)\n  etcd3: → v3 (встроенный)", fillcolor="#FFCDD2", style=filled, penwidth=2];
-    }
-    
-    fix [label="РЕШЕНИЕ:\nЗаменить 'etcd:' на 'etcd3:'\nв /etc/patroni/patroni.yml\n\nРезультат:\npg-node1: Leader | running | TL=1\nКластер запустился мгновенно!", shape=oval, fillcolor="#A5D6A7", style=filled, penwidth=3];
-    
-    start -> symptom;
-    symptom -> h1;
-    symptom -> h2;
-    symptom -> h3;
-    h1 -> h4;
-    h2 -> h4;
-    h3 -> h4;
-    h4 -> h5;
-    h5 -> h6;
-    h6 -> discovery;
-    discovery -> fix;
-}
-```
-
+![Полный путь расследования(screenshots/InvestigationTimeline.svg)
 ---
 
 ### Что такое DCS и зачем он нужен Patroni?
 
 ### Схема: Роль DCS в Patroni
-
-```dot
-digraph DCS_Role {
-    label="Роль Distributed Configuration Store в Patroni";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    subgraph cluster_without_dcs {
-        label="Без DCS (единоличный PostgreSQL)";
-        style=filled;
-        fillcolor="#FFEBEE";
-        color="#EA4335";
-        fontsize=12;
-        
-        problem1 [label="Проблема 1:\nКто Leader?\nНет единого источника\nистины", fillcolor="#EF9A9A", style=filled];
-        problem2 [label="Проблема 2:\nSplit-brain\nДве ноды считают\nсебя лидером", fillcolor="#EF9A9A", style=filled];
-        problem3 [label="Проблема 3:\nРучной фейловер\nDBA должен вручную\nпереключить мастера", fillcolor="#EF9A9A", style=filled];
-    }
-    
-    subgraph cluster_with_dcs {
-        label="С DCS (etcd/Consul/ZooKeeper)";
-        style=filled;
-        fillcolor="#E6F4EA";
-        color="#34A853";
-        fontsize=12;
-        
-        dcs [label="DCS (etcd)\nЕдиный источник истины\nРаспределённый\nконсенсус (Raft)\nKey-Value хранилище", shape=cylinder, fillcolor="#A5D6A7", style=filled];
-        
-        solution1 [label="Решение 1:\nLeader key в DCS\nс TTL (30 сек)\nКто владеет ключом —\nтот и Leader", fillcolor="#C8E6C9", style=filled];
-        solution2 [label="Решение 2:\nCompare-and-Swap\nАтомарная операция\nТолько одна нода\nможет создать ключ", fillcolor="#C8E6C9", style=filled];
-        solution3 [label="Решение 3:\nАвто-фейловер\nTTL истекает →\nдругая нода\nзахватывает lock", fillcolor="#C8E6C9", style=filled];
-    }
-    
-    problem1 -> dcs [label="решает"];
-    problem2 -> dcs [label="решает"];
-    problem3 -> dcs [label="решает"];
-    dcs -> solution1;
-    dcs -> solution2;
-    dcs -> solution3;
-}
-```
+![Роль DCS в Patroni(screenshots/DCS_Role.svg)
+---
 
 **DCS (Distributed Configuration Store)** — это внешнее хранилище конфигурации, которое позволяет нодам кластера договориться о том, кто является лидером. Без DCS невозможно построить отказоустойчивый кластер с автоматическим фейловером.
 
@@ -1310,110 +822,14 @@ Patroni поддерживает несколько DCS:
 ### Как работает механизм блокировок (Distributed Lock)
 
 ### Схема: Механизм Distributed Lock в etcd
-
-```dot
-digraph DistributedLock {
-    label="Механизм Distributed Lock в etcd";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    subgraph cluster_lock_concept {
-        label="Концепция Distributed Lock";
-        style=filled;
-        fillcolor="#E8F0FE";
-        fontsize=13;
-        
-        concept [label="Lock = ключ в etcd\nс ограниченным\nвременем жизни (TTL)\n\nВладелец lock = Leader\nобновляет TTL каждые\nloop_wait (10 сек)\n\nЕсли TTL истекает (30 сек) —\nключ автоматически\nудаляется", fillcolor="#BBDEFB", style=filled];
-    }
-    
-    subgraph cluster_normal_mode {
-        label="Нормальный режим";
-        style=filled;
-        fillcolor="#E6F4EA";
-        fontsize=13;
-        
-        normal [label="pg-node1 (Leader):\n1. Создал ключ /db/.../leader\n   с TTL=30 и prevExist=False\n2. Каждые 10 сек обновляет\n   TTL ключа (keepalive)\n3. Ключ существует →\n   pg-node1 = Leader\n\npg-node2, pg-node3 (Replica):\n1. Читают ключ /db/.../leader\n2. Видят: владелец pg-node1\n3. Остаются Replica", fillcolor="#C8E6C9", style=filled];
-    }
-    
-    subgraph cluster_failover_mode {
-        label="Режим фейловера";
-        style=filled;
-        fillcolor="#FFEBEE";
-        fontsize=13;
-        
-        failover [label="1. pg-node1 упал\n2. Перестал обновлять TTL\n3. Через 30 сек ключ\n   автоматически удалился\n\n4. pg-node2 проверяет:\n   'Lock owner: None'\n5. Пытается создать ключ\n   с prevExist=False\n6. compare-and-swap:\n   ТОЛЬКО ОДНА нода\n   может создать ключ\n   (атомарная операция)\n7. pg-node2 создала ключ →\n   pg-node2 = новый Leader", fillcolor="#EF9A9A", style=filled];
-    }
-    
-    concept -> normal;
-    concept -> failover;
-}
-```
-
+![Механизм Distributed Lock в etcd(screenshots/DistributedLock.svg)
 ---
 
 ### Почему разные версии API etcd?
 
 ### Схема: etcd v2 API vs v3 API
-
-```dot
-digraph EtcdAPI {
-    label="etcd v2 API vs v3 API: Почему это важно";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.8;
-    ranksep=0.6;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    subgraph cluster_v2 {
-        label="etcd v2 API (устаревший)";
-        style=filled;
-        fillcolor="#FFEBEE";
-        color="#EA4335";
-        fontsize=13;
-        
-        v2_char [label="Характеристики:\n- HTTP REST API\n- Путь: /v2/keys/\n- Иерархические ключи\n  (как файловая система)\n- TTL для ключей\n- Compare-and-Swap\n  (prevExist=False)\n- Устарел в etcd 3.4+\n- Отключён по умолчанию\n  в etcd 3.4+", fillcolor="#EF9A9A", style=filled];
-        
-        v2_client [label="Клиенты v2:\npython-etcd (0.4.5)\netcdctl (без API=3)\ncurl /v2/keys/", fillcolor="#EF9A9A", style=filled];
-    }
-    
-    subgraph cluster_v3 {
-        label="etcd v3 API (современный)";
-        style=filled;
-        fillcolor="#E6F4EA";
-        color="#34A853";
-        fontsize=13;
-        
-        v3_char [label="Характеристики:\n- gRPC API\n- Плоские ключи\n  (как key-value)\n- Lease (аренда)\n  вместо TTL\n- Транзакции\n  (атомарные if/then/else)\n- Основной API с etcd 3.0\n- Всегда включён", fillcolor="#A5D6A7", style=filled];
-        
-        v3_client [label="Клиенты v3:\netcd3 (Python, Go, Java)\nETCDCTL_API=3 etcdctl\ncurl /v3/ (gRPC-gateway)", fillcolor="#A5D6A7", style=filled];
-    }
-    
-    subgraph cluster_problem {
-        label="ПРОБЛЕМА СОВМЕСТИМОСТИ";
-        style=filled;
-        fillcolor="#FFF3E0";
-        fontsize=13;
-        
-        problem [label="etcd 3.3:\n- v3 API: включён\n- v2 API: включён (ETCD_ENABLE_V2=true)\n- НО! v2 и v3 — РАЗНЫЕ ХРАНИЛИЩА\n- Ключи, созданные через v3,\n  НЕ видны через v2\n\nPatroni с 'etcd:' (python-etcd):\n- Использует v2 API\n- Создаёт ключи в v2-хранилище\n- НО не может создать lock\n  (ошибка etcd 3.3)\n\nPatroni с 'etcd3:' (встроенный):\n- Использует v3 API\n- Создаёт ключи в v3-хранилище\n- Lock работает идеально", fillcolor="#FFE0B2", style=filled];
-    }
-    
-    v2_char -> v2_client;
-    v3_char -> v3_client;
-    v2_client -> problem;
-    v3_client -> problem;
-}
-```
+![etcd v2 API vs v3 API(screenshots/EtcdAPI.svg)
+---
 
 ### Технические детали: etcd v2 vs v3
 
@@ -1440,107 +856,19 @@ lease: 30s
 ### Как мы нашли решение
 
 ### Схема: Момент прорыва
-
-```dot
-digraph BreakthroughMoment {
-    label="Момент обнаружения корневой причины";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    step1 [label="Шаг 1:\nЗапустили Patroni вручную\n(не через systemd)\nsudo -u postgres patroni ...\n\nУвидели полный вывод:\n'Lock owner: None'\n'waiting for leader to bootstrap'", fillcolor="#FFF3E0", style=filled];
-    
-    step2 [label="Шаг 2:\nПроверили, что python-etcd\nможет создавать lock\n\npython3 скрипт:\nc.write('/db/test-lock',\n  'pg-node1',\n  prevExist=False, ttl=30)\n→ 'SUCCESS: Lock created'\n\nЗначит проблема НЕ в etcd\nи НЕ в python-etcd", fillcolor="#FFF3E0", style=filled];
-    
-    step3 [label="Шаг 3:\nПроверили, какой DCS\nиспользует Patroni\n\nls /usr/local/lib/.../patroni/dcs/\n→ etcd.py\n→ etcd3.py  ← ВОТ ОНО!\n→ consul.py\n→ zookeeper.py\n\nhead -30 etcd3.py\n→ import etcd (python-etcd)\n→ встроенный HTTP-клиент", fillcolor="#FFE0B2", style=filled];
-    
-    step4 [label="Шаг 4:\nПроверили конфиг\n\ncat /etc/patroni/patroni.yml\n→ etcd:\n→   host: 192.168.122.51:2379\n\nА должно быть:\n→ etcd3:\n→   hosts: 192.168.122.51:2379,...", fillcolor="#FFCDD2", style=filled];
-    
-    step5 [label="Шаг 5:\nЗаменили etcd: на etcd3:\n\nsed -i 's/^etcd:/etcd3:/'\n\nПерезапустили Patroni\n\nРезультат:\npg-node1: Leader | running", fillcolor="#C8E6C9", style=filled, penwidth=2];
-    
-    step1 -> step2;
-    step2 -> step3;
-    step3 -> step4;
-    step4 -> step5;
-}
-```
-
+![Момент прорыва(screenshots/BreakthroughMoment.svg)
 ---
 
 ### Почему Patroni 4.x имеет два etcd-клиента?
-
-```dot
-digraph WhyTwoClients {
-    label="Причина существования двух etcd-клиентов в Patroni";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    history [label="История:\nPatroni изначально использовал\npython-etcd (etcd v2 API)\nс секцией 'etcd:' в конфиге\n\nВ 2020 etcd 3.4 объявил\nv2 API устаревшим\n\nВ 2021 Patroni добавил\nподдержку etcd v3 API\nчерез секцию 'etcd3:'\nв конфигурации", fillcolor="#E8F0FE", style=filled];
-    
-    compatibility [label="Обратная совместимость:\n'это' секция → python-etcd (v2)\n  - для старых etcd (2.x, 3.0-3.3)\n  - для тех, кто включил v2 API\n\n'etcd3:' секция → встроенный клиент (v3)\n  - для etcd 3.0+\n  - рекомендуется для новых установок", fillcolor="#FFF3E0", style=filled];
-    
-    our_case [label="Наш случай:\netcd 3.3.25\nv2 API включён (ETCD_ENABLE_V2=true)\nНО python-etcd не может\nсоздать lock через v2 в etcd 3.3\n\nРешение:\nПереход на etcd3: в конфиге\nИспользует v3 API\nLock работает идеально", fillcolor="#C8E6C9", style=filled];
-    
-    history -> compatibility;
-    compatibility -> our_case;
-}
-```
-
+![Почему Patroni 4.x имеет два etcd-клиента?(screenshots/WhyTwoClients.svg)
 ---
+
 
 ### Ключи в etcd и их назначение
 
 ### Схема: Структура ключей Patroni в etcd
-
-```dot
-digraph EtcdKeys {
-    label="Структура ключей Patroni в etcd";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.5;
-    ranksep=0.4;
-    
-    node [shape=note, style=rounded, fontname="Arial", fontsize=9];
-    
-    root [label="/db/postgres-cluster/\n(корень namespace)", fillcolor="#E8F0FE", style=filled];
-    
-    leader [label="leader\nЗначение: pg-node1\nTTL: 30 сек\n\nСамый важный ключ!\nОпределяет, кто Leader.\nОбновляется каждые 10 сек.\nПри отказе Leader — удаляется\nчерез 30 сек.", fillcolor="#FFCDD2", style=filled];
-    
-    members [label="members/\nСписок всех нод", fillcolor="#FFF3E0", style=filled];
-    
-    member1 [label="pg-node1\n{conn_url: postgres://...,\n api_url: http://...}", fillcolor="#FFE0B2", style=filled];
-    member2 [label="pg-node2\n{conn_url: postgres://...,\n api_url: http://...}", fillcolor="#FFE0B2", style=filled];
-    member3 [label="pg-node3\n{conn_url: postgres://...,\n api_url: http://...}", fillcolor="#FFE0B2", style=filled];
-    
-    initialize [label="initialize\nЗначение: 7649773048994558807\n(System ID кластера)\n\nСоздаётся при первом\nbootstrap. Используется для\nпроверки принадлежности\nк кластеру.", fillcolor="#E6F4EA", style=filled];
-    
-    config [label="config\n{ttl: 30, loop_wait: 10,\n retry_timeout: 10, ...}\n\nКонфигурация кластера.\nСинхронизируется\nмежду всеми нодами.", fillcolor="#E6F4EA", style=filled];
-    
-    root -> leader [label="Кто главный?"];
-    root -> members;
-    root -> initialize [label="Проверка\nкластера"];
-    root -> config [label="Настройки"];
-    members -> member1;
-    members -> member2;
-    members -> member3;
-}
-```
+![Структура ключей Patroni в etcd(screenshots/EtcdKeys.svg)
+---
 
 ### Описание каждого ключа
 
@@ -1557,69 +885,11 @@ digraph EtcdKeys {
 ---
 
 ### Почему Lock не создавался: технический анализ
-
-```dot
-digraph LockFailure {
-    label="Почему Lock не создавался с etcd: (v2)";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    patroni_start [label="Patroni стартует\nчитает patroni.yml\nвидит секцию 'etcd:'", fillcolor="#E8F0FE", style=filled];
-    
-    choose_client [label="Patroni выбирает\nклиент: etcd.py\n(import python-etcd)\n\npython-etcd использует\netcd v2 HTTP API\nPUT /v2/keys/...\nс параметром\nprevExist=False", fillcolor="#FFF3E0", style=filled];
-    
-    etcd_receives [label="etcd 3.3 получает\nзапрос через v2 API\n\nv2 API включён\n(ETCD_ENABLE_V2=true)\n\netcd обрабатывает\nзапрос в ХРАНИЛИЩЕ v2", fillcolor="#FFF3E0", style=filled];
-    
-    problem [label="ПРОБЛЕМА:\n\netcd 3.3.25 имеет БАГ\nв реализации v2 API:\ncompare-and-swap\nс prevExist=False\nне создаёт ключ\nс TTL корректно\n\nВместо этого:\n1. Создаётся ключ без TTL\n2. Patroni ждёт вечный ключ\n3. Lock никогда\n   не освобождается\n\nЛибо:\netcd v2 API в 3.3\nвозвращает ошибку\nкоторую python-etcd\nне обрабатывает", fillcolor="#FFCDD2", style=filled, penwidth=2];
-    
-    result [label="Результат:\n'Lock owner: None'\n'waiting for leader\nto bootstrap'\n\nPatroni не может\nстать лидером", shape=oval, fillcolor="#EF9A9A", style=filled];
-    
-    patroni_start -> choose_client;
-    choose_client -> etcd_receives;
-    etcd_receives -> problem;
-    problem -> result;
-}
-```
+![Почему Lock не создавался: технический анализ(screenshots/LockFailure.svg)
+---
 
 ### Решение
-
-```dot
-digraph LockSolution {
-    label="Решение: переход на etcd3:";
-    labelloc=t;
-    fontsize=18;
-    fontname="Arial";
-    rankdir=TB;
-    splines=ortho;
-    nodesep=0.7;
-    ranksep=0.5;
-    
-    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
-    
-    patroni_start [label="Patroni стартует\nчитает patroni.yml\nвидит секцию 'etcd3:'", fillcolor="#E8F0FE", style=filled];
-    
-    choose_client [label="Patroni выбирает\nклиент: etcd3.py\n(встроенный HTTP-клиент)\n\nИспользует etcd v3 API\nчерез gRPC-gateway\nPOST /v3/kv/put\nPOST /v3/lease/grant\nPOST /v3/kv/txn\n(транзакции)", fillcolor="#C8E6C9", style=filled];
-    
-    etcd_receives [label="etcd 3.3 получает\nзапрос через v3 API\n\nv3 API — основной\nвсегда включён\nработает стабильно\n\nИспользует механизм\nLease (аренда)\nвместо TTL\n+ транзакции для\nатомарного CAS", fillcolor="#C8E6C9", style=filled];
-    
-    success [label="Lease создаётся на 30 сек\nLock-ключ привязывается\nк lease\n\nPatroni обновляет lease\nкаждые 10 сек\n\nПри отказе — lease истекает\nключ автоматически удаляется\n\nДругая нода создаёт\nновый lease + ключ\nстановится Leader", fillcolor="#A5D6A7", style=filled, penwidth=2];
-    
-    result [label="Результат:\npg-node1: Leader | running\nКластер работает!", shape=oval, fillcolor="#A5D6A7", style=filled, penwidth=2];
-    
-    patroni_start -> choose_client;
-    choose_client -> etcd_receives;
-    etcd_receives -> success;
-    success -> result;
-}
-```
-
+![Решение(screenshots/LockSolution.svg)
 ---
 
 ### Выводы
