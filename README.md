@@ -800,13 +800,13 @@ psql -h 192.168.122.50 -p 5000 -U postgres -d postgres
 Это была **самая сложная проблема** за все домашние задания. Мы потратили 2+ часа на поиск корневой причины. Вот полная история.
 
 ### Схема: Полный путь расследования
-![Полный путь расследования(screenshots/InvestigationTimeline.svg)
+![Полный путь расследования](screenshots/InvestigationTimeline.svg)
 ---
 
 ### Что такое DCS и зачем он нужен Patroni?
 
 ### Схема: Роль DCS в Patroni
-![Роль DCS в Patroni(screenshots/DCS_Role.svg)
+![Роль DCS в Patroni](screenshots/DCS_Role.svg)
 ---
 
 **DCS (Distributed Configuration Store)** — это внешнее хранилище конфигурации, которое позволяет нодам кластера договориться о том, кто является лидером. Без DCS невозможно построить отказоустойчивый кластер с автоматическим фейловером.
@@ -822,13 +822,13 @@ Patroni поддерживает несколько DCS:
 ### Как работает механизм блокировок (Distributed Lock)
 
 ### Схема: Механизм Distributed Lock в etcd
-![Механизм Distributed Lock в etcd(screenshots/DistributedLock.svg)
+![Механизм Distributed Lock в etcd](screenshots/DistributedLock.svg)
 ---
 
 ### Почему разные версии API etcd?
 
 ### Схема: etcd v2 API vs v3 API
-![etcd v2 API vs v3 API(screenshots/EtcdAPI.svg)
+![etcd v2 API vs v3 API](screenshots/EtcdAPI.svg)
 ---
 
 ### Технические детали: etcd v2 vs v3
@@ -856,18 +856,18 @@ lease: 30s
 ### Как мы нашли решение
 
 ### Схема: Момент прорыва
-![Момент прорыва(screenshots/BreakthroughMoment.svg)
+![Момент прорыва](screenshots/BreakthroughMoment.svg)
 ---
 
 ### Почему Patroni 4.x имеет два etcd-клиента?
-![Почему Patroni 4.x имеет два etcd-клиента?(screenshots/WhyTwoClients.svg)
+![Почему Patroni 4.x имеет два etcd-клиента?](screenshots/WhyTwoClients.svg)
 ---
 
 
 ### Ключи в etcd и их назначение
 
 ### Схема: Структура ключей Patroni в etcd
-![Структура ключей Patroni в etcd(screenshots/EtcdKeys.svg)
+![Структура ключей Patroni в etcd](screenshots/EtcdKeys.svg)
 ---
 
 ### Описание каждого ключа
@@ -889,7 +889,7 @@ lease: 30s
 ---
 
 ### Решение
-![Решение(screenshots/LockSolution.svg)
+![Решение](screenshots/LockSolution.svg)
 ---
 
 ### Выводы
